@@ -179,7 +179,7 @@ str(fit.ameras.linreg)
 #>   .. .. .. ..- attr(*, "order")= int [1:2] 1 1
 #>   .. .. .. ..- attr(*, "intercept")= int 1
 #>   .. .. .. ..- attr(*, "response")= int 0
-#>   .. .. .. ..- attr(*, ".Environment")=<environment: 0x620369e79ef8> 
+#>   .. .. .. ..- attr(*, ".Environment")=<environment: 0x56ee1c7480e8> 
 #>   .. .. .. ..- attr(*, "predvars")= language list(X1, X2)
 #>   .. .. .. ..- attr(*, "dataClasses")= Named chr [1:2] "numeric" "numeric"
 #>   .. .. .. .. ..- attr(*, "names")= chr [1:2] "X1" "X2"
@@ -225,14 +225,14 @@ str(fit.ameras.linreg)
 #>   ..$ loglik      : num -4563
 #>   ..$ timing      :List of 3
 #>   .. ..$ fit  :List of 2
-#>   .. .. ..$ cpu    : num 0.335
-#>   .. .. ..$ elapsed: num 0.336
+#>   .. .. ..$ cpu    : num 0.38
+#>   .. .. ..$ elapsed: num 0.379
 #>   .. ..$ ci   :List of 2
 #>   .. .. ..$ cpu    : num 0
 #>   .. .. ..$ elapsed: num 0
 #>   .. ..$ total:List of 2
-#>   .. .. ..$ cpu    : num 0.335
-#>   .. .. ..$ elapsed: num 0.336
+#>   .. .. ..$ cpu    : num 0.38
+#>   .. .. ..$ elapsed: num 0.379
 #>   ..$ ERC         : logi FALSE
 #>  $ ERC               :List of 7
 #>   ..$ coefficients: Named num [1:5] -1.361 0.48 -0.519 1.165 1.106
@@ -260,14 +260,14 @@ str(fit.ameras.linreg)
 #>   ..$ loglik      : num -4559
 #>   ..$ timing      :List of 3
 #>   .. ..$ fit  :List of 2
-#>   .. .. ..$ cpu    : num 546
-#>   .. .. ..$ elapsed: num 194
+#>   .. .. ..$ cpu    : num 618
+#>   .. .. ..$ elapsed: num 229
 #>   .. ..$ ci   :List of 2
 #>   .. .. ..$ cpu    : num 0
 #>   .. .. ..$ elapsed: num 0
 #>   .. ..$ total:List of 2
-#>   .. .. ..$ cpu    : num 546
-#>   .. .. ..$ elapsed: num 194
+#>   .. .. ..$ cpu    : num 618
+#>   .. .. ..$ elapsed: num 229
 #>   ..$ ERC         : logi TRUE
 #>  $ MCML              :List of 6
 #>   ..$ coefficients: Named num [1:5] -1.28 0.484 -0.517 1.079 1.138
@@ -295,14 +295,14 @@ str(fit.ameras.linreg)
 #>   ..$ loglik      : num -4646
 #>   ..$ timing      :List of 3
 #>   .. ..$ fit  :List of 2
-#>   .. .. ..$ cpu    : num 0.571
-#>   .. .. ..$ elapsed: num 0.572
+#>   .. .. ..$ cpu    : num 0.716
+#>   .. .. ..$ elapsed: num 0.716
 #>   .. ..$ ci   :List of 2
 #>   .. .. ..$ cpu    : num 0
 #>   .. .. ..$ elapsed: num 0
 #>   .. ..$ total:List of 2
-#>   .. .. ..$ cpu    : num 0.571
-#>   .. .. ..$ elapsed: num 0.572
+#>   .. .. ..$ cpu    : num 0.716
+#>   .. .. ..$ elapsed: num 0.716
 #>  $ FMA               :List of 8
 #>   ..$ coefficients         : Named num [1:5] -1.28 0.484 -0.517 1.079 1.138
 #>   .. ..- attr(*, "names")= chr [1:5] "(Intercept)" "X1" "X2" "dose" ...
@@ -324,14 +324,14 @@ str(fit.ameras.linreg)
 #>   .. ..$ sigma      : num [1:100000] 1.15 1.13 1.13 1.14 1.12 ...
 #>   ..$ timing               :List of 3
 #>   .. ..$ fit  :List of 2
-#>   .. .. ..$ cpu    : num 1.29
-#>   .. .. ..$ elapsed: num 1.22
+#>   .. .. ..$ cpu    : num 1.83
+#>   .. .. ..$ elapsed: num 1.77
 #>   .. ..$ ci   :List of 2
 #>   .. .. ..$ cpu    : num 0
 #>   .. .. ..$ elapsed: num 0
 #>   .. ..$ total:List of 2
-#>   .. .. ..$ cpu    : num 1.29
-#>   .. .. ..$ elapsed: num 1.22
+#>   .. .. ..$ cpu    : num 1.83
+#>   .. .. ..$ elapsed: num 1.77
 #>  $ BMA               :List of 7
 #>   ..$ coefficients         : Named num [1:5] -1.281 0.483 -0.516 1.08 1.139
 #>   .. ..- attr(*, "names")= chr [1:5] "(Intercept)" "X1" "X2" "dose" ...
@@ -356,14 +356,14 @@ str(fit.ameras.linreg)
 #>   ..$ included.realizations: int [1:10] 1 2 3 4 5 6 7 8 9 10
 #>   ..$ timing               :List of 3
 #>   .. ..$ fit  :List of 2
-#>   .. .. ..$ cpu    : num 62.8
-#>   .. .. ..$ elapsed: num 61.8
+#>   .. .. ..$ cpu    : num 85.9
+#>   .. .. ..$ elapsed: num 84.7
 #>   .. ..$ ci   :List of 2
 #>   .. .. ..$ cpu    : num 0
 #>   .. .. ..$ elapsed: num 0
 #>   .. ..$ total:List of 2
-#>   .. .. ..$ cpu    : num 62.8
-#>   .. .. ..$ elapsed: num 61.8
+#>   .. .. ..$ cpu    : num 85.9
+#>   .. .. ..$ elapsed: num 84.7
 #>  - attr(*, "class")= chr "amerasfit"
 ```
 
@@ -444,10 +444,10 @@ fit.ameras.linreg$RC
 #> $timing
 #> $timing$fit
 #> $timing$fit$cpu
-#> [1] 0.335
+#> [1] 0.38
 #> 
 #> $timing$fit$elapsed
-#> [1] 0.336
+#> [1] 0.379
 #> 
 #> 
 #> $timing$ci
@@ -460,10 +460,10 @@ fit.ameras.linreg$RC
 #> 
 #> $timing$total
 #> $timing$total$cpu
-#> [1] 0.335
+#> [1] 0.38
 #> 
 #> $timing$total$elapsed
-#> [1] 0.336
+#> [1] 0.379
 #> 
 #> 
 #> 
@@ -484,16 +484,16 @@ summary(fit.ameras.linreg)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 611.1 seconds
+#> Total CPU runtime: 11 min 47.3 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method     Fit  CI   Total
-#>      RC   0.335 0.0   0.335
-#>     ERC 546.143 0.0 546.143
-#>    MCML   0.571 0.0   0.571
-#>     FMA   1.290 0.0   1.290
-#>     BMA  62.790 0.0  62.790
+#>      RC   0.380 0.0   0.380
+#>     ERC 618.466 0.0 618.466
+#>    MCML   0.716 0.0   0.716
+#>     FMA   1.829 0.0   1.829
+#>     BMA  85.926 0.0  85.926
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -587,16 +587,16 @@ summary(fit.ameras.logreg)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 484.7 seconds
+#> Total CPU runtime: 9 min 14.7 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method     Fit  CI   Total
-#>      RC   0.305 0.0   0.305
-#>     ERC 427.833 0.0 427.833
-#>    MCML   1.201 0.0   1.201
-#>     FMA   5.700 0.0   5.700
-#>     BMA  49.674 0.0  49.674
+#>      RC   0.385 0.0   0.385
+#>     ERC 485.582 0.0 485.582
+#>    MCML   1.031 0.0   1.031
+#>     FMA   3.129 0.0   3.129
+#>     BMA  64.616 0.0  64.616
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -666,16 +666,16 @@ summary(fit.ameras.logreg.lin)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 399 seconds
+#> Total CPU runtime: 8 min 46.6 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method     Fit  CI   Total
-#>      RC   0.134 0.0   0.134
-#>     ERC 350.511 0.0 350.511
-#>    MCML   0.531 0.0   0.531
-#>     FMA   1.288 0.0   1.288
-#>     BMA  46.529 0.0  46.529
+#>      RC   0.183 0.0   0.183
+#>     ERC 463.387 0.0 463.387
+#>    MCML   0.719 0.0   0.719
+#>     FMA   1.739 0.0   1.739
+#>     BMA  60.559 0.0  60.559
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -831,16 +831,16 @@ summary(fit.ameras.poisson)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 64.8 seconds
+#> Total CPU runtime: 1 min 19.1 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  0.815 0.0  0.815
-#>     ERC  1.540 0.0  1.540
-#>    MCML  1.417 0.0  1.417
-#>     FMA  6.007 0.0  6.007
-#>     BMA 55.030 0.0 55.030
+#>      RC  0.384 0.0  0.384
+#>     ERC  1.430 0.0  1.430
+#>    MCML  1.333 0.0  1.333
+#>     FMA  4.082 0.0  4.082
+#>     BMA 71.868 0.0 71.868
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -910,16 +910,16 @@ summary(fit.ameras.poisson.lin)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 55.3 seconds
+#> Total CPU runtime: 1 min 10.8 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  0.179 0.0  0.179
-#>     ERC  1.012 0.0  1.012
-#>    MCML  0.531 0.0  0.531
-#>     FMA  2.132 0.0  2.132
-#>     BMA 51.403 0.0 51.403
+#>      RC  0.230 0.0  0.230
+#>     ERC  1.081 0.0  1.081
+#>    MCML  0.645 0.0  0.645
+#>     FMA  2.084 0.0  2.084
+#>     BMA 66.794 0.0 66.794
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -1229,16 +1229,16 @@ summary(fit.ameras.prophaz)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 99.6 seconds
+#> Total CPU runtime: 2 min 8.4 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method    Fit  CI  Total
-#>      RC  0.228 0.0  0.228
-#>     ERC  8.248 0.0  8.248
-#>    MCML  0.524 0.0  0.524
-#>     FMA  1.629 0.0  1.629
-#>     BMA 88.924 0.0 88.924
+#>  Method     Fit  CI   Total
+#>      RC   0.285 0.0   0.285
+#>     ERC   9.129 0.0   9.129
+#>    MCML   0.648 0.0   0.648
+#>     FMA   2.163 0.0   2.163
+#>     BMA 116.202 0.0 116.202
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -1336,16 +1336,16 @@ summary(fit.ameras.prophaz.lin)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 93.3 seconds
+#> Total CPU runtime: 2 min 2.9 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method    Fit  CI  Total
-#>      RC  0.086 0.0  0.086
-#>     ERC  4.150 0.0  4.150
-#>    MCML  0.352 0.0  0.352
-#>     FMA  0.988 0.0  0.988
-#>     BMA 87.689 0.0 87.689
+#>  Method     Fit  CI   Total
+#>      RC   0.116 0.0   0.116
+#>     ERC   4.472 0.0   4.472
+#>    MCML   0.416 0.0   0.416
+#>     FMA   1.228 0.0   1.228
+#>     BMA 116.659 0.0 116.659
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -1431,16 +1431,16 @@ summary(fit.ameras.multinomial)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 960.5 seconds
+#> Total CPU runtime: 17 min 46.1 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method     Fit  CI   Total
-#>      RC   1.476 0.0   1.476
-#>     ERC 740.404 0.0 740.404
-#>    MCML   8.445 0.0   8.445
-#>     FMA  12.347 0.0  12.347
-#>     BMA 197.809 0.0 197.809
+#>      RC   1.540 0.0   1.540
+#>     ERC 795.277 0.0 795.277
+#>    MCML   9.462 0.0   9.462
+#>     FMA  11.592 0.0  11.592
+#>     BMA 248.250 0.0 248.250
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -1553,16 +1553,16 @@ summary(fit.ameras.multinomial.lin)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 736.4 seconds
+#> Total CPU runtime: 14 min 9.2 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method     Fit  CI   Total
-#>      RC   0.953 0.0   0.953
-#>     ERC 545.185 0.0 545.185
-#>    MCML   5.914 0.0   5.914
-#>     FMA  11.616 0.0  11.616
-#>     BMA 172.745 0.0 172.745
+#>      RC   1.283 0.0   1.283
+#>     ERC 606.862 0.0 606.862
+#>    MCML   7.210 0.0   7.210
+#>     FMA   9.266 0.0   9.266
+#>     BMA 224.558 0.0 224.558
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -1655,16 +1655,16 @@ summary(fit.ameras.clogit)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 134.9 seconds
+#> Total CPU runtime: 3 min 5.7 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  1.791 0.0  1.791
-#>     ERC 44.591 0.0 44.591
-#>    MCML  6.841 0.0  6.841
-#>     FMA 23.016 0.0 23.016
-#>     BMA 58.655 0.0 58.655
+#>      RC  2.763 0.0  2.763
+#>     ERC 64.644 0.0 64.644
+#>    MCML  8.973 0.0  8.973
+#>     FMA 31.403 0.0 31.403
+#>     BMA 77.943 0.0 77.943
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -1732,16 +1732,16 @@ summary(fit.ameras.clogit.lin)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 89.6 seconds
+#> Total CPU runtime: 2 min 1.4 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  1.294 0.0  1.294
-#>     ERC 20.900 0.0 20.900
-#>    MCML  2.821 0.0  2.821
-#>     FMA 10.696 0.0 10.696
-#>     BMA 53.889 0.0 53.889
+#>      RC  1.532 0.0  1.532
+#>     ERC 29.200 0.0 29.200
+#>    MCML  3.415 0.0  3.415
+#>     FMA 15.832 0.0 15.832
+#>     BMA 71.462 0.0 71.462
 #> 
 #> Summary of coefficients by method:
 #> 

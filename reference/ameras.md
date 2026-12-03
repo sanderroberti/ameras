@@ -592,7 +592,7 @@ summary(fit)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit    CI Total
-#>      RC 0.097 0.001 0.098
+#>      RC 0.146 0.001 0.147
 #> 
 #> Summary of coefficients by method:
 #> 

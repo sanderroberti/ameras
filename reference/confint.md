@@ -216,8 +216,8 @@ summary(fit_with_ci)
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit  CI Total
-#>      RC 0.078 0.0 0.078
+#>  Method   Fit    CI Total
+#>      RC 0.099 0.001   0.1
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -246,7 +246,7 @@ summary(fit_with_profile_ci)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit    CI Total
-#>      RC 0.078 0.076 0.154
+#>      RC 0.099 0.095 0.194
 #> 
 #> Summary of coefficients by method:
 #> 

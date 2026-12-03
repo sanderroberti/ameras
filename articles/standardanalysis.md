@@ -109,12 +109,12 @@ summary(fit_ameras_gaussian)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.3 seconds
+#> Total CPU runtime: 0.4 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit    CI Total
-#>      RC 0.317 0.001 0.318
+#>  Method   Fit  CI Total
+#>      RC 0.358 0.0 0.358
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -209,12 +209,12 @@ summary(fit_ameras_rc)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.1 seconds
+#> Total CPU runtime: 0.2 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.149 0.0 0.149
+#>      RC 0.208 0.0 0.208
 #> 
 #> Summary of coefficients by method:
 #> 
