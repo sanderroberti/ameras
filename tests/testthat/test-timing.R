@@ -11,6 +11,22 @@ test_that("method timing combines fit and CI phases", {
   expect_identical(ameras:::format_runtime(timing$total$cpu), "1.5 seconds")
 })
 
+test_that("runtime formatting handles unit boundaries and unavailable timings", {
+  seconds <- c(
+    0, 42.34, 59.94, 59.96, 60, 192.34, 3599.96, 3600, 8048.2,
+    86400, NA_real_, Inf
+  )
+
+  expect_identical(
+    vapply(seconds, ameras:::format_runtime, character(1)),
+    c(
+      "0 seconds", "42.3 seconds", "59.9 seconds", "1 min 0 s", "1 min 0 s",
+      "3 min 12.3 s", "1 h 0 min 0 s", "1 h 0 min 0 s", "2 h 14 min 8.2 s",
+      "24 h 0 min 0 s", "NA seconds", "Inf seconds"
+    )
+  )
+})
+
 test_that("CI timing replaces previous CI timing instead of accumulating", {
   method_fit <- list(
     timing = ameras:::new_method_timing(
@@ -68,7 +84,7 @@ test_that("summary uses structured timing when available", {
   expect_equal(summ$total_runtime_seconds, 1.5)
 })
 
-test_that("printed runtime totals are rounded for display", {
+test_that("printed runtime totals use readable units and retain numeric seconds", {
   object <- ameras:::new_amerasfit(list(
     call = quote(ameras(Y ~ dose(D), data = dat)),
     num.rows = 1,
@@ -100,6 +116,24 @@ test_that("printed runtime totals are rounded for display", {
   )))
   expect_false(any(grepl("0.342000000000012", fit_output, fixed = TRUE)))
   expect_false(any(grepl("0.342000000000012", summary_output, fixed = TRUE)))
+
+  object$RC$timing <- ameras:::new_method_timing(
+    fit = ameras:::new_runtime_phase(cpu = 8048.24)
+  )
+  summ <- summary(object)
+  for (output in list(capture.output(print(object)), capture.output(print(summ)))) {
+    expect_true(any(grepl(
+      "Total CPU runtime: 2 h 14 min 8.2 s", output, fixed = TRUE
+    )))
+    expect_true(any(grepl(
+      "CPU runtime in seconds by method:", output, fixed = TRUE
+    )))
+  }
+  expect_identical(summ$total_runtime_seconds, 8048.24)
+  expect_identical(
+    summ$runtime_table[c("Fit", "CI", "Total")],
+    data.frame(Fit = 8048.24, CI = 0, Total = 8048.24)
+  )
 })
 
 test_that("summary falls back to legacy runtime strings", {

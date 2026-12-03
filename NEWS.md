@@ -77,6 +77,8 @@
 
 ## Improvements
 
+* Printed runtime totals now use minutes and hours for longer fits. Stored
+  timings and per-method runtime tables remain in seconds.
 * Profile likelihood intervals now default to `tol.profCI = 1e-6` and
   `maxit.profCI = 100`, replacing `1e-2` and `20` to improve accuracy for
   narrow intervals. Larger tolerances can still be requested to reduce

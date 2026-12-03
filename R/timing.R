@@ -44,7 +44,19 @@ new_method_timing <- function(
 }
 
 format_runtime <- function(seconds) {
-  paste(round(as.numeric(seconds), 1), "seconds")
+  # Round before splitting units so rounding cannot produce 60 seconds.
+  seconds <- round(as.numeric(seconds), 1)
+  if (!is.finite(seconds) || seconds < 60) {
+    return(paste(seconds, "seconds"))
+  }
+
+  minutes <- seconds %/% 60
+  remainder <- round(seconds %% 60, 1)
+  if (minutes < 60) {
+    return(paste(minutes, "min", remainder, "s"))
+  }
+
+  paste(minutes %/% 60, "h", minutes %% 60, "min", remainder, "s")
 }
 
 runtime_seconds_from_string <- function(runtime) {
