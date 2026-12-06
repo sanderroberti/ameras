@@ -58,7 +58,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>HPD intervals for FMA and BMA now honor <code>level</code>; previously they always used 95% even when the returned column labels showed a different requested level.</li>
+<ul><li>Deterministic C++ helpers no longer initialize the random-number state on fresh parallel workers, avoiding spurious RNG warnings during parallel FMA. Likelihood calculations and FMA sampling are unchanged.</li>
+<li>HPD intervals for FMA and BMA now honor <code>level</code>; previously they always used 95% even when the returned column labels showed a different requested level.</li>
 <li>Schoenfeld residuals and diagnostic plots now use the fitted factor and subgroup modifier names and designs, avoiding covariance-indexing errors.</li>
 <li>Transformed Wald and profile likelihood intervals now order decreasing transformations correctly, including profile diagnostics and one-sided failures.</li>
 <li>Profile nuisance optimizations now use the effective fitting controls. Omitted or <code>NULL</code> controls are stored as <code>list(reltol = 1e-10)</code>, and the same fallback is applied when recomputing intervals for older objects. This can change recomputed profile bounds that previously used <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code>’s looser default. Explicit control lists and one-dimensional <code><a href="https://rdrr.io/r/stats/optimize.html" class="external-link">optimize()</a></code> tolerances are unchanged.</li>
