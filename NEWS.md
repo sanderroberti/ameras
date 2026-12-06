@@ -43,6 +43,9 @@
 
 ## Bug fixes
 
+* Deterministic C++ helpers no longer initialize the random-number state on
+  fresh parallel workers, avoiding spurious RNG warnings during parallel FMA.
+  Likelihood calculations and FMA sampling are unchanged.
 * HPD intervals for FMA and BMA now honor `level`; previously they always used
   95% even when the returned column labels showed a different requested level.
 * Schoenfeld residuals and diagnostic plots now use the fitted factor and

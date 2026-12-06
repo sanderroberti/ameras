@@ -16,7 +16,6 @@ Rcpp::NumericVector dldd_clogit(SEXP designmat, SEXP RRs);
 RcppExport SEXP _ameras_dldd_clogit(SEXP designmatSEXP, SEXP RRsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type designmat(designmatSEXP);
     Rcpp::traits::input_parameter< SEXP >::type RRs(RRsSEXP);
     rcpp_result_gen = Rcpp::wrap(dldd_clogit(designmat, RRs));
@@ -28,7 +27,6 @@ Rcpp::NumericVector dldd_prophaz(SEXP entry_t, SEXP exit_t, SEXP status_ord, SEX
 RcppExport SEXP _ameras_dldd_prophaz(SEXP entry_tSEXP, SEXP exit_tSEXP, SEXP status_ordSEXP, SEXP RRsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type entry_t(entry_tSEXP);
     Rcpp::traits::input_parameter< SEXP >::type exit_t(exit_tSEXP);
     Rcpp::traits::input_parameter< SEXP >::type status_ord(status_ordSEXP);
@@ -42,7 +40,6 @@ Eigen::VectorXd loglik_prophaz_rcpp(const Eigen::VectorXd& exit_t, const Eigen::
 RcppExport SEXP _ameras_loglik_prophaz_rcpp(SEXP exit_tSEXP, SEXP entry_tSEXP, SEXP RR_entrySEXP, SEXP RR_exitSEXP, SEXP status_ordSEXP, SEXP loglimSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type exit_t(exit_tSEXP);
     Rcpp::traits::input_parameter< const Eigen::VectorXd& >::type entry_t(entry_tSEXP);
     Rcpp::traits::input_parameter< const Eigen::MatrixXd& >::type RR_entry(RR_entrySEXP);
@@ -58,7 +55,6 @@ double compute_ERCsum_clogit(Rcpp::List& set_members, Eigen::Map<Eigen::VectorXd
 RcppExport SEXP _ameras_compute_ERCsum_clogit(SEXP set_membersSEXP, SEXP RRsSEXP, SEXP drddSEXP, SEXP drdd2SEXP, SEXP statusSEXP, SEXP KmatSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Rcpp::List& >::type set_members(set_membersSEXP);
     Rcpp::traits::input_parameter< Eigen::Map<Eigen::VectorXd>& >::type RRs(RRsSEXP);
     Rcpp::traits::input_parameter< Eigen::Map<Eigen::VectorXd>& >::type drdd(drddSEXP);
@@ -74,7 +70,6 @@ double compute_ERCsum_prophaz(Eigen::Map<Eigen::VectorXd>& entry_t, Eigen::Map<E
 RcppExport SEXP _ameras_compute_ERCsum_prophaz(SEXP entry_tSEXP, SEXP exit_tSEXP, SEXP status_ordSEXP, SEXP RRsSEXP, SEXP drddSEXP, SEXP drdd2SEXP, SEXP XcSEXP, SEXP Kmat_diagSEXP, SEXP dlddSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Eigen::Map<Eigen::VectorXd>& >::type entry_t(entry_tSEXP);
     Rcpp::traits::input_parameter< Eigen::Map<Eigen::VectorXd>& >::type exit_t(exit_tSEXP);
     Rcpp::traits::input_parameter< Eigen::Map<Eigen::VectorXd>& >::type status_ord(status_ordSEXP);

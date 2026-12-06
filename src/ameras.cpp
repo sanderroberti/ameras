@@ -12,7 +12,9 @@
 #include <numeric>
 
 
-// [[Rcpp::export]]
+// These native helpers are deterministic; their wrappers must not initialize
+// the RNG state on fresh parallel workers.
+// [[Rcpp::export(rng = false)]]
 Rcpp::NumericVector dldd_clogit(SEXP designmat, SEXP RRs) {
   Rcpp::NumericMatrix designmat_mat = Rcpp::as<Rcpp::NumericMatrix>(designmat);
   Rcpp::NumericVector RR_vec = Rcpp::as<Rcpp::NumericVector>(RRs);
@@ -38,7 +40,7 @@ Rcpp::NumericVector dldd_clogit(SEXP designmat, SEXP RRs) {
   return ret;
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Rcpp::NumericVector dldd_prophaz(
     SEXP entry_t,
     SEXP exit_t,
@@ -81,7 +83,7 @@ Rcpp::NumericVector dldd_prophaz(
 }
 
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Eigen::VectorXd loglik_prophaz_rcpp(
     const Eigen::VectorXd& exit_t,
     const Eigen::VectorXd& entry_t,
@@ -137,7 +139,7 @@ Eigen::VectorXd loglik_prophaz_rcpp(
   return loglik;
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 double compute_ERCsum_clogit(
     Rcpp::List                  &set_members,
     Eigen::Map<Eigen::VectorXd> &RRs,
@@ -222,7 +224,7 @@ double compute_ERCsum_clogit(
 
 // Instead of passing the full Kmat, pass the raw dose matrix
 // and compute Kmat entries on the fly as needed
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 double compute_ERCsum_prophaz(
     Eigen::Map<Eigen::VectorXd> &entry_t,
     Eigen::Map<Eigen::VectorXd> &exit_t,

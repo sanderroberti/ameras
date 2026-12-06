@@ -35,6 +35,30 @@ test_that("FMA realization mapper can use a multisession future plan", {
   expect_equal(out, lapply(1:4, function(i) i + 10))
 })
 
+test_that("native likelihoods preserve the RNG state on parallel workers", {
+  skip_on_cran()
+  skip_if_not_installed("future")
+  skip_if_not_installed("future.apply")
+
+  old_plan <- future::plan()
+  on.exit(future::plan(old_plan), add = TRUE)
+  future::plan(future::multisession, workers = 2)
+
+  out <- expect_warning(ameras:::fma_realization_lapply(1:2, function(i) {
+    seed_before <- get0(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+    value <- ameras:::loglik_prophaz_rcpp(
+      exit_t = c(1, 2), entry_t = c(0, 0),
+      RR_entry = matrix(1, nrow = 2), RR_exit = matrix(1, nrow = 2),
+      status_ord = c(1L, 1L), loglim = 1e-30
+    )
+    seed_after <- get0(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+    list(value = as.numeric(value), rng_unchanged = identical(seed_before, seed_after))
+  }, future.chunk.size.FMA = 1), NA)
+
+  expect_equal(vapply(out, `[[`, numeric(1), "value"), rep(-log(2), 2))
+  expect_true(all(vapply(out, `[[`, logical(1), "rng_unchanged")))
+})
+
 test_that("FMA fitting works with a multisession future plan", {
   # This catches the main parallelization risk: worker processes must be able
   # to see ameras' internal likelihood and optimizer helpers.
