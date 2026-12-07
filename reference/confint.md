@@ -48,7 +48,8 @@ add_confint(object, parm="dose", level=0.95,
   Interval type. For RC, ERC, and MCML, use `"wald.orig"`,
   `"wald.transformed"`, or `"proflik"`. For FMA and BMA, use
   `"percentile"` or `"hpd"`. When both groups of methods are present,
-  supply one type for each group.
+  supply one type for each group, for example
+  `type = c("wald.orig", "percentile")`.
 
 - maxit.profCI:
 
@@ -216,8 +217,8 @@ summary(fit_with_ci)
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit  CI Total
-#>      RC 0.078 0.0 0.078
+#>  Method  Fit  CI Total
+#>      RC 0.05 0.0  0.05
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -241,12 +242,12 @@ summary(fit_with_profile_ci)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.1 seconds
+#> Total CPU runtime: 0.2 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit    CI Total
-#>      RC 0.078 0.054 0.132
+#>  Method  Fit    CI Total
+#>      RC 0.05 0.133 0.183
 #> 
 #> Summary of coefficients by method:
 #> 

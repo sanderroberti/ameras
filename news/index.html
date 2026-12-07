@@ -74,7 +74,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="improvements-development-version">Improvements<a class="anchor" aria-label="anchor" href="#improvements-development-version"></a></h3>
-<ul><li>Printed runtime totals now use minutes and hours for longer fits. Stored timings and per-method runtime tables remain in seconds.</li>
+<ul><li>
+<code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> and <code><a href="../reference/confint.html">add_confint()</a></code> now validate interval types for all fitted method groups before computation, with errors naming the affected methods, their allowed types, and an example for mixed-method fits.</li>
+<li>Printed runtime totals now use minutes and hours for longer fits. Stored timings and per-method runtime tables remain in seconds.</li>
 <li>Profile likelihood intervals now default to <code>tol.profCI = 1e-6</code> and <code>maxit.profCI = 100</code>, replacing <code>1e-2</code> and <code>20</code> to improve accuracy for narrow intervals. Larger tolerances can still be requested to reduce computation time, especially for ERC and MCML; the p-value accuracy check is unchanged. Warnings now suggest decreasing the tolerance for inaccurate roots or increasing the iteration limit when reached, retain root-finding warning details, and give separate guidance for bracketing failures.</li>
 <li>Formula parsing now requires a two-sided formula and rejects unknown or duplicated named arguments in <code>dose()</code>, invalid model or degree values, missing or multiple <code>dose()</code> terms, empty dose selections, and special terms used in unsupported positions or outcome families. Non-survival responses and arguments to <code>Surv()</code>, <code>strata()</code>, and <code><a href="https://rdrr.io/r/stats/offset.html" class="external-link">offset()</a></code> now produce targeted errors when they are not plain data-column names.</li>
 <li>Public <code>amerasfit</code> methods now warn about unused arguments passed through <code>...</code>, helping detect misspelled or unsupported arguments.</li>

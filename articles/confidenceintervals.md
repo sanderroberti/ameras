@@ -180,7 +180,7 @@ summary(fit.ameras.waldorig)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.457 0.0 0.457
+#>      RC 0.492 0.0 0.492
 #> 
 #> Summary of coefficients by method:
 #> 

@@ -180,7 +180,7 @@ summary(fit)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.022 0.0 0.022
+#>      RC 0.038 0.0 0.038
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -204,8 +204,8 @@ summary(fit)
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit    CI Total
-#>      RC 0.022 0.001 0.023
+#>  Method   Fit  CI Total
+#>      RC 0.038 0.0 0.038
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -233,14 +233,14 @@ summary(fit2)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 1 min 30.3 s
+#> Total CPU runtime: 1 min 48.8 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method    Fit  CI  Total
-#>      RC  0.022 0.0  0.022
-#>     ERC 90.164 0.0 90.164
-#>    MCML  0.160 0.0  0.160
+#>  Method     Fit    CI  Total
+#>      RC   0.039 0.001   0.04
+#>     ERC 108.552 0.000 108.55
+#>    MCML   0.220 0.000   0.22
 #> 
 #> Summary of coefficients by method:
 #> 

@@ -98,6 +98,11 @@
 
 ### Improvements
 
+- [`confint()`](https://rdrr.io/r/stats/confint.html) and
+  [`add_confint()`](https://ameras.sanderroberti.com/reference/confint.md)
+  now validate interval types for all fitted method groups before
+  computation, with errors naming the affected methods, their allowed
+  types, and an example for mixed-method fits.
 - Printed runtime totals now use minutes and hours for longer fits.
   Stored timings and per-method runtime tables remain in seconds.
 - Profile likelihood intervals now default to `tol.profCI = 1e-6` and

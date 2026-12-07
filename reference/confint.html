@@ -92,7 +92,8 @@
 <dd><p>Interval type. For RC, ERC, and MCML, use <code>"wald.orig"</code>,
     <code>"wald.transformed"</code>, or <code>"proflik"</code>. For FMA and BMA, use
     <code>"percentile"</code> or <code>"hpd"</code>. When both groups of methods are
-    present, supply one type for each group.</p></dd>
+    present, supply one type for each group, for example
+    <code>type = c("wald.orig", "percentile")</code>.</p></dd>
 
   <dt id="arg-maxit-profci">maxit.profCI<a class="anchor" aria-label="anchor" href="#arg-maxit-profci"></a></dt>
 <dd><p>Maximum number of root-finding iterations per profile likelihood bound.
@@ -244,8 +245,8 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> CPU runtime in seconds by method:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Method   Fit  CI Total</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      RC 0.078 0.0 0.078</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Method  Fit  CI Total</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      RC 0.05 0.0  0.05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of coefficients by method:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -269,12 +270,12 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Rows: 3000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Total CPU runtime: 0.1 seconds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Total CPU runtime: 0.2 seconds</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> CPU runtime in seconds by method:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Method   Fit    CI Total</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      RC 0.078 0.054 0.132</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Method  Fit    CI Total</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      RC 0.05 0.133 0.183</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Summary of coefficients by method:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
