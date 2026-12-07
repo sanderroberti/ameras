@@ -59,6 +59,32 @@ test_that("confint returns a named list for multiple fitted methods", {
       unname(as.matrix(amended[[method]]$CI[, c("lower", "upper")]))
     )
   }
+  expect_identical(confint(fit, type = c("percentile", "wald.orig")), result)
+  expect_identical(confint(fit, type = c("wald.o", "perc")), result)
+  expect_identical(confint(fit, type = NULL), result)
+})
+
+
+test_that("CI type errors explain missing method groups before computation", {
+  fit <- make_confint_test_fit(include_fma = TRUE)
+  fit$ERC <- fit$RC
+  fit$MCML <- fit$RC
+  fit$BMA <- fit$FMA
+
+  for (ci_function in list(add_confint, confint)) {
+    for (type in c("wald.orig", "proflik")) {
+      # This fit has no data for profiling: the missing sample type must be
+      # reported before any profile calculations or data reconstruction.
+      expect_error(
+        ci_function(fit, type = type),
+        'Exactly one CI type.*FMA, BMA.*"percentile".*"hpd".*type = c\\("wald.orig", "percentile"\\)'
+      )
+    }
+    expect_error(
+      ci_function(fit, type = "percentile"),
+      'Exactly one CI type.*RC, ERC, MCML.*"wald.orig".*"wald.transformed".*"proflik".*one type for each group'
+    )
+  }
 })
 
 

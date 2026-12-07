@@ -44,7 +44,8 @@ add_confint(object, \dots)
     Interval type. For RC, ERC, and MCML, use \code{"wald.orig"},
     \code{"wald.transformed"}, or \code{"proflik"}. For FMA and BMA, use
     \code{"percentile"} or \code{"hpd"}. When both groups of methods are
-    present, supply one type for each group.
+    present, supply one type for each group, for example
+    \code{type = c("wald.orig", "percentile")}.
   }
   \item{maxit.profCI}{
     Maximum number of root-finding iterations per profile likelihood bound.

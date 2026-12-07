@@ -507,21 +507,45 @@ compute_and_attach_confint <- function(
     stop("No fitted methods found in object")
   }
 
+  # Check every fitted method group before starting potentially costly CIs.
+  # Match groups separately to preserve partial matching and NULL defaults.
+  ci_choices <- list(
+    likelihood = c("wald.orig", "wald.transformed", "proflik"),
+    sample = c("percentile", "hpd")
+  )
+  ci_methods <- list(
+    likelihood = intersect(names(fitobj), c("RC", "ERC", "MCML")),
+    sample = intersect(names(fitobj), c("FMA", "BMA"))
+  )
+  ci_types <- lapply(ci_choices, function(choices) {
+    tryCatch(
+      match.arg(type, choices = choices, several.ok = TRUE),
+      error = function(e) character()
+    )
+  })
+  for (group in names(ci_methods)) {
+    if (length(ci_methods[[group]]) && length(ci_types[[group]]) != 1L) {
+      stop(
+        "Exactly one CI type must be specified for ",
+        paste(ci_methods[[group]], collapse = ", "),
+        ". Choose ", paste(sprintf('"%s"', ci_choices[[group]]), collapse = " or "), ".",
+        if (all(lengths(ci_methods) > 0L)) {
+          paste0(
+            " For mixed-method fits, supply one type for each group, e.g. ",
+            'type = c("wald.orig", "percentile").'
+          )
+        },
+        call. = FALSE
+      )
+    }
+  }
+
   for (it in seq_along(fitobj)) {
     method <- names(fitobj)[it]
     ci_timer <- start_runtime_timer()
 
     if (method %in% c("FMA", "BMA")) {
-      type.i <- match.arg(
-        type,
-        choices = c("percentile", "hpd"),
-        several.ok = TRUE
-      )
-      if (length(type.i) != 1) {
-        stop(
-          "Exactly one CI type (either 'percentile' or 'hpd') for FMA and/or BMA should be specified"
-        )
-      }
+      type.i <- ci_types$sample
 
       if (method == "BMA") {
         pars <- names(fitobj[[it]]$coefficients)
@@ -553,16 +577,7 @@ compute_and_attach_confint <- function(
       }
     } else {
       # RC, ERC, MCML
-      type.i <- match.arg(
-        type,
-        choices = c("wald.orig", "wald.transformed", "proflik"),
-        several.ok = TRUE
-      )
-      if (length(type.i) != 1) {
-        stop(
-          "Exactly one CI type (one of 'proflik', 'wald.orig', or 'wald.transformed') for RC, ERC, and/or MCML should be specified"
-        )
-      }
+      type.i <- ci_types$likelihood
       if (!is.null(parm) && type.i != "proflik") {
         #warning("parm is only used when method='proflik' and will be ignored")
       }

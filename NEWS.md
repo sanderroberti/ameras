@@ -80,6 +80,9 @@
 
 ## Improvements
 
+* `confint()` and `add_confint()` now validate interval types for all fitted
+  method groups before computation, with errors naming the affected methods,
+  their allowed types, and an example for mixed-method fits.
 * Printed runtime totals now use minutes and hours for longer fits. Stored
   timings and per-method runtime tables remain in seconds.
 * Profile likelihood intervals now default to `tol.profCI = 1e-6` and
