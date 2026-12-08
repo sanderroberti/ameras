@@ -341,7 +341,19 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ameras)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ameras)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="co">#&gt; Loading required package: nimble</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; nimble version 1.4.3 is loaded.</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; For more information on NIMBLE and a User Manual,</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; please visit https://R-nimble.org.</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;nimble&#39;</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:stats&#39;:</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt;     simulate</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:base&#39;:</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt;     declare</span></span></code></pre></div>
 <div id="introduction" class="section level1">
 <h1>Introduction</h1>
 <p>To compute confidence intervals, first fit the model using
@@ -387,15 +399,14 @@ the vector of standard deviations estimated using <span class="math inline">\(J 
 is used, <code>type=&quot;wald.orig&quot;</code> should be used. Transformations
 must be componentwise and strictly monotone, as required for fitting.
 For decreasing components, endpoints and profile diagnostics are
-reordered to give the reported lower and upper bounds. Each endpoint is
-evaluated with a complete parameter vector. Transformed Wald and profile
-likelihood intervals check the transformation at the fitted parameters
-and determine its directions locally; no directions are stored on the
-fit. The third option is <code>type=&quot;proflik&quot;</code>, which uses the
-profile likelihood to compute confidence bounds. For this, the profile
-log (partial) likelihood for parameter <span class="math inline">\(\theta_p\)</span> is defined as <span class="math display">\[PL_p (\theta_p^*) = \max_{\mathbf\theta: \theta_p
-= \theta_p^*} \ell (\mathbf \theta),\]</span> where <span class="math inline">\(\ell\)</span> is the log (partial) likelihood.
-Next, profile confidence intervals <span class="math inline">\((\theta_p^l, \theta_p^h)\)</span> are obtained for
+reordered to give the reported lower and upper bounds. The third option
+is <code>type=&quot;proflik&quot;</code>, which uses the profile likelihood to
+compute confidence bounds. For this, the profile log (partial)
+likelihood for parameter <span class="math inline">\(\theta_p\)</span>
+is defined as <span class="math display">\[PL_p (\theta_p^*) =
+\max_{\mathbf\theta: \theta_p = \theta_p^*} \ell (\mathbf
+\theta),\]</span> where <span class="math inline">\(\ell\)</span> is the
+log (partial) likelihood. Next, profile confidence intervals <span class="math inline">\((\theta_p^l, \theta_p^h)\)</span> are obtained for
 parameter <span class="math inline">\(\theta_p\)</span> at significance
 level <span class="math inline">\(\alpha\)</span> by solving <span class="math inline">\(-2 \{PL_p(\theta_p^*) -
 \ell(\hat{\mathbf{\theta}})\}=\chi^2_{1,1-\alpha}\)</span> using
@@ -408,13 +419,6 @@ profile likelihood intervals for all parameters, use
 <code>parm = &quot;all&quot;</code>.</p>
 <div id="bracketing-and-numerical-controls" class="section level2">
 <h2>Bracketing and numerical controls</h2>
-<p>Nuisance-parameter optimizations reuse the effective fitting
-controls. New fits store <code>list(reltol = 1e-10)</code> when
-<code>control</code> is omitted or <code>NULL</code>; the same fallback
-is used when recomputing intervals for older objects. This can change
-bounds previously obtained with the looser <code>optim()</code> default.
-Explicit control lists are preserved. The one-nuisance-parameter
-<code>optimize()</code> path has its own tolerance.</p>
 <p>Before solving for the bounds, both <code>confint()</code> and
 <code>add_confint()</code> first search for a bracket separately for the
 lower and upper bounds. A bracket is an interval within which the
@@ -431,23 +435,21 @@ MCML.</p>
 <p>Once a bracket has been found, <code>uniroot()</code> locates the
 bound within it. Root finding defaults to <code>tol.profCI = 1e-6</code>
 and <code>maxit.profCI = 100</code>. The tolerance applies to the
-internal optimizer parameter scale, rather than the p-value scale. The
-iteration limit is a ceiling: computation stops earlier when convergence
-is reached. A larger tolerance can reduce computation time when less
-precision is acceptable, but a bound is still returned as
-<code>NA</code> with a warning if root finding warns or its p-value
-differs from the target <code>1 - level</code> by more than
-<code>0.005</code>. Warnings distinguish inaccurate roots from iteration
-limits and bracketing failures; changing <code>tol.profCI</code> or
-<code>maxit.profCI</code> does not affect the separate bracketing search
-or the nuisance-parameter optimizer.</p>
+internal optimizer parameter scale, rather than the p-value scale. A
+larger tolerance can reduce computation time when less precision is
+acceptable, but a bound is still returned as <code>NA</code> with a
+warning if root finding warns or its p-value differs from the target
+<code>1 - level</code> by more than <code>0.005</code>. Warnings
+distinguish inaccurate roots from iteration limits and bracketing
+failures; changing <code>tol.profCI</code> or <code>maxit.profCI</code>
+does not affect the separate bracketing search or the nuisance-parameter
+optimizer.</p>
 <p>If no suitable bracket is found, the corresponding bound is returned
 as <code>NA</code> with a warning showing the last attempted value and
 its p-value. This can reflect a limited search range, parameter scaling,
 numerical instability in the constrained optimizations, or the absence
-of a finite bound. It does not prove that the mathematical bound is
-infinite. Check the original fit’s convergence diagnostics and parameter
-scaling when investigating such a failure.</p>
+of a finite bound. Check the original fit’s convergence diagnostics and
+parameter scaling when investigating such a failure.</p>
 </div>
 <div id="example" class="section level2">
 <h2>Example</h2>
@@ -508,7 +510,7 @@ effect modifiers, fit subgroup-specific dose coefficients with
 <span id="cb2-47"><a href="#cb2-47" tabindex="-1"></a><span class="co">#&gt; CPU runtime in seconds by method:</span></span>
 <span id="cb2-48"><a href="#cb2-48" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-49"><a href="#cb2-49" tabindex="-1"></a><span class="co">#&gt;  Method   Fit  CI Total</span></span>
-<span id="cb2-50"><a href="#cb2-50" tabindex="-1"></a><span class="co">#&gt;      RC 0.175 0.0 0.175</span></span>
+<span id="cb2-50"><a href="#cb2-50" tabindex="-1"></a><span class="co">#&gt;      RC 0.246 0.0 0.246</span></span>
 <span id="cb2-51"><a href="#cb2-51" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-52"><a href="#cb2-52" tabindex="-1"></a><span class="co">#&gt; Summary of coefficients by method:</span></span>
 <span id="cb2-53"><a href="#cb2-53" tabindex="-1"></a><span class="co">#&gt; </span></span>

@@ -2,21 +2,21 @@
 
 ## Breaking changes
 
-* `confint()` now follows the standard extractor convention: it returns a
-  two-column matrix for a fit containing one method and a named list of such
-  matrices for a fit containing multiple methods. The former behavior of
-  attaching intervals and their diagnostics to an `amerasfit` object is now
-  provided by `add_confint()`. Both functions always compute the requested
-  intervals, so a new `add_confint()` call replaces intervals already attached
-  to the returned object. The `force`, `print`, and `digits` arguments have
-  been removed; use `summary()` to display intervals attached to a fit.
+* `confint()` now returns confidence interval bounds as a two-column matrix
+  for one fitted method, or a named list of matrices for multiple methods.
+  The former behavior of attaching intervals and their diagnostics to an
+  `amerasfit` object is now provided by `add_confint()`. Both functions always
+  compute the requested intervals on every call. `add_confint()` replaces
+  previously attached intervals in the returned copy. The `force`, `print`,
+  and `digits` arguments have been removed; use `summary()` to display
+  intervals attached to a fit.
 * `coef()` now returns a named numeric vector when an `amerasfit` object
   contains one fitted method. Objects containing multiple methods continue to
   return a data frame with one column per method.
 * Renamed the coefficient table in `summary.amerasfit` from `summary_table` to
   `coefficients` and removed the package-specific `summary_table()` accessor.
-  Use `coef(summary(fit))` to retrieve the table. Printed summaries are
-  unchanged.
+  Use `coef(summary(fit))` to retrieve the table. The printed coefficient table
+  is unchanged.
 * Removed the redundant `CI.computed` component from fitted objects and
   summaries. Attached intervals are detected from method-specific `CI`
   components.
@@ -25,8 +25,8 @@
   `doseRRmod`, `deg`, `M`, `X`, `offset`, `entry`, `exit`, or `setnr`
   arguments fail with migration guidance.
 * Removed the deprecated `CI`, `params.profCI`, `maxit.profCI`, and
-  `tol.profCI` arguments from `ameras()`. Confidence intervals must be added
-  after fitting with `add_confint()`.
+  `tol.profCI` arguments from `ameras()`. Compute intervals after fitting
+  with `confint()`, or attach them to the returned fit with `add_confint()`.
 * Removed the deprecated `included.replicates.BMA` alias; use
   `included.realizations.BMA` instead.
 * Removed non-formula effect-modifier syntax. Use `modifier = ~ M1 + M2`
@@ -62,7 +62,8 @@
 * FMA now passes the requested `loglim` to its realization-specific likelihoods
   instead of silently using `1e-30`.
 * BMA-only calls no longer require a Jacobian for a supplied transformation,
-  which BMA does not apply. Calls with methods including a frequentist method still require a Jacobian.
+  which BMA does not apply. Calls including RC, ERC, MCML, or FMA still require
+  a Jacobian.
 * RC, ERC, and MCML fits now warn when the selected final optimizer result
   returns a nonzero convergence code. For automatic Nelder-Mead plus BFGS
   fitting, the warning is based on the BFGS result when refinement completes
@@ -98,8 +99,8 @@
   used in unsupported positions or outcome families.
   Non-survival responses and arguments to `Surv()`, `strata()`, and `offset()`
   now produce targeted errors when they are not plain data-column names.
-* Public `amerasfit` methods now warn about unused arguments passed through
-  `...`, helping detect misspelled or unsupported arguments.
+* `amerasfit` methods that do not use `...` now warn about unused arguments,
+  helping detect misspelled or unsupported arguments.
 * Improved validation messages, including correcting factor-validation errors
   and removing redundant `ERROR:` and `WARNING:` prefixes.
 * The bundled example dataset now loads lazily.
@@ -112,7 +113,10 @@
 * Updated the README and vignettes for the revised confidence-interval and
   coefficient-summary interfaces, including the benefits of attaching
   expensive profile likelihood intervals with `add_confint()` for reuse in
-  summaries. Expanded documentation of the simulated example data.
+  summaries. Documented profile likelihood bracketing and numerical controls,
+  and expanded documentation of the simulated example data.
+* Reviewed help examples and marked computationally expensive examples with
+  `\donttest{% slow}` annotations.
 
 
 # ameras 0.5.2
