@@ -60,13 +60,13 @@ fit
 #> Number of rows: 3000
 #> Number of dose realizations: 10
 #> 
-#> Total CPU runtime: 1 min 30.4 s
+#> Total CPU runtime: 1 min 33 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  0.039 0.0  0.039
-#>     ERC 90.361 0.0 90.361
+#>      RC  0.041 0.0  0.041
+#>     ERC 92.971 0.0 92.971
 #> 
 #> Estimated model parameters:
 #> 
@@ -82,13 +82,13 @@ print(fit)
 #> Number of rows: 3000
 #> Number of dose realizations: 10
 #> 
-#> Total CPU runtime: 1 min 30.4 s
+#> Total CPU runtime: 1 min 33 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  0.039 0.0  0.039
-#>     ERC 90.361 0.0 90.361
+#>      RC  0.041 0.0  0.041
+#>     ERC 92.971 0.0 92.971
 #> 
 #> Estimated model parameters:
 #> 
@@ -106,13 +106,13 @@ print(fit, digits=5)
 #> Number of rows: 3000
 #> Number of dose realizations: 10
 #> 
-#> Total CPU runtime: 1 min 30.4 s
+#> Total CPU runtime: 1 min 33 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  0.039 0.0  0.039
-#>     ERC 90.361 0.0 90.361
+#>      RC  0.041 0.0  0.041
+#>     ERC 92.971 0.0 92.971
 #> 
 #> Estimated model parameters:
 #> 

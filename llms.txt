@@ -105,16 +105,16 @@ summary(fit)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 66 seconds
+#> Total CPU runtime: 1 min 1.3 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit  CI  Total
-#>      RC  0.035 0.0  0.035
-#>     ERC 10.467 0.0 10.467
-#>    MCML  0.184 0.0  0.184
-#>     FMA  0.411 0.0  0.411
-#>     BMA 54.905 0.0 54.905
+#>      RC  0.033 0.0  0.033
+#>     ERC  9.561 0.0  9.561
+#>    MCML  0.185 0.0  0.185
+#>     FMA  0.398 0.0  0.398
+#>     BMA 51.077 0.0 51.077
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -154,16 +154,16 @@ summary(fit)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 66 seconds
+#> Total CPU runtime: 1 min 1.3 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method    Fit    CI  Total
-#>      RC  0.035 0.000  0.035
-#>     ERC 10.467 0.000 10.467
-#>    MCML  0.184 0.001  0.185
-#>     FMA  0.411 0.006  0.417
-#>     BMA 54.905 0.001 54.906
+#>      RC  0.033 0.000  0.033
+#>     ERC  9.561 0.001  9.562
+#>    MCML  0.185 0.000  0.185
+#>     FMA  0.398 0.006  0.404
+#>     BMA 51.077 0.000 51.077
 #> 
 #> Summary of coefficients by method:
 #> 

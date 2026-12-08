@@ -113,8 +113,8 @@ summary(fit_ameras_gaussian)
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit  CI Total
-#>      RC 0.399 0.0 0.399
+#>  Method   Fit    CI Total
+#>      RC 0.362 0.001 0.363
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -214,7 +214,7 @@ summary(fit_ameras_rc)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.196 0.0 0.196
+#>      RC 0.198 0.0 0.198
 #> 
 #> Summary of coefficients by method:
 #> 

@@ -62,7 +62,7 @@ summary(fit.ameras.exp)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.389 0.0 0.389
+#>      RC 0.379 0.0 0.379
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -101,8 +101,8 @@ summary(fit.ameras.err)
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit  CI Total
-#>      RC 0.385 0.0 0.385
+#>  Method Fit  CI Total
+#>      RC 0.4 0.0   0.4
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -136,12 +136,12 @@ summary(fit.ameras.linexp)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.7 seconds
+#> Total CPU runtime: 0.6 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.681 0.0 0.681
+#>      RC 0.633 0.0 0.633
 #> 
 #> Summary of coefficients by method:
 #> 
