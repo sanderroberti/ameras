@@ -127,7 +127,8 @@ ameras(formula, data, family="gaussian", methods="RC",
 - control:
 
   control list passed to `optim`. Omitted or `NULL` controls become
-  `list(reltol=1e-10)`.
+  `list(reltol=1e-10)`. Supply `parscale` and `ndeps` in the order of
+  the full optimizer parameter vector.
 
 - keep.data:
 
@@ -168,11 +169,16 @@ syntax. For example, use `D1:D1000` for sequentially named columns or
 
 The recognized named arguments inside `dose()` are `model`, `deg`, and
 `modifier`; their names must be written exactly. Unknown or duplicated
-named arguments produce an error. For non-Gaussian families, `model`
-selects the exponential relative risk model (`"EXP"`),
-linear-exponential model (`"LINEXP"`), or linear excess relative risk
-model (`"ERR"`, the default). For exponential and linear ERR models,
-`deg=1` fits a linear exposure effect and `deg=2` adds a quadratic term.
+named arguments produce an error.
+
+For Gaussian fits, omit `model`. Use `deg=1` (the default) for a linear
+dose effect or `deg=2` to include a quadratic term.
+
+For non-Gaussian families, `model` selects the exponential relative risk
+model (`"EXP"`), linear-exponential model (`"LINEXP"`), or linear excess
+relative risk model (`"ERR"`, the default). For exponential and linear
+ERR models, `deg=1` fits a linear exposure effect and `deg=2` adds a
+quadratic term.
 
 The optional `modifier` argument uses a one-sided formula. Use
 `modifier=~M` for reference-plus-contrast coding and `modifier=~0+M` or
@@ -206,6 +212,10 @@ For example, `X1*X2`, `I(age^2)`, `splines::ns(age, df=3)`, and
 value per input row; terms that drop rows internally, such as
 `stats::na.omit(X)`, are not supported. Removing the overall intercept
 with `-1` or `+0` is also not supported.
+
+Generated covariate names must be unique and must not match existing
+input columns. For example, if the factor `group` generates a contrast
+named `groupB`, rename any existing `groupB` column before fitting.
 
 ## Supported Outcome Models
 
@@ -418,10 +428,11 @@ residuals or diagnostic plots back to the originally supplied row count;
 those outputs are computed on the fitted rows.
 
 When `keep.data=FALSE`, later calls that use supplied data apply the
-same expanded covariate columns as the original fit. If covariates
-appear poorly scaled or ill-conditioned, ameras emits a diagnostic
-warning; centering or scaling continuous covariates such as calendar
-year can improve numerical optimization.
+same expanded covariate columns as the original fit.
+
+If covariates appear poorly scaled or ill-conditioned, ameras emits a
+diagnostic warning; centering or scaling continuous covariates such as
+calendar year can improve numerical optimization.
 
 For conditional logistic regression, matched sets of size 1 and matched
 sets with no cases are excluded, and matched sets with more than one
@@ -592,7 +603,7 @@ summary(fit)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.148 0.0 0.148
+#>      RC 0.105 0.0 0.105
 #> 
 #> Summary of coefficients by method:
 #> 

@@ -30,8 +30,8 @@ excess relative risk (ERR) model RR_i= 1+\beta_1 D_i+\beta_2 D_i^2 +
 1+(\beta_1 + \mathbf{M}\_i^T \mathbf{\beta}\_{m1}) D_i \exp\\(\beta_2+
 \mathbf{M}\_i^T \mathbf{\beta}\_{m2})D_i\\. This vignette illustrates
 fitting the three models using regression calibration for logistic
-regression, but the same syntax applies to all other settings. See
-[Effect
+regression, and the same syntax applies to the other non-Gaussian
+families. See [Effect
 modification](https://ameras.sanderroberti.com/articles/effectmodification.md)
 for details on reference-plus-contrast and subgroup-specific modifier
 coding.
@@ -57,12 +57,12 @@ summary(fit.ameras.exp)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.4 seconds
+#> Total CPU runtime: 0.6 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method   Fit  CI Total
-#>      RC 0.379 0.0 0.379
+#>  Method  Fit  CI Total
+#>      RC 0.58 0.0  0.58
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -101,8 +101,8 @@ summary(fit.ameras.err)
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method Fit  CI Total
-#>      RC 0.4 0.0   0.4
+#>  Method   Fit  CI Total
+#>      RC 0.388 0.0 0.388
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -136,12 +136,12 @@ summary(fit.ameras.linexp)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.6 seconds
+#> Total CPU runtime: 0.3 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.633 0.0 0.633
+#>      RC 0.317 0.0 0.317
 #> 
 #> Summary of coefficients by method:
 #> 

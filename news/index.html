@@ -42,7 +42,8 @@
 <h2 class="pkg-version" data-toc-text="development version" id="ameras-development-version">ameras (development version)<a class="anchor" aria-label="anchor" href="#ameras-development-version"></a></h2>
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
-<ul><li>
+<ul><li>For Gaussian fits, specifying <code>model="EXP"</code> or <code>model="LINEXP"</code> now raises an error, while <code>model="ERR"</code> generates a warning. The <code>model</code> argument should be omitted for Gaussian fits.</li>
+<li>
 <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> now returns confidence interval bounds as a two-column matrix for one fitted method, or a named list of matrices for multiple methods. The former behavior of attaching intervals and their diagnostics to an <code>amerasfit</code> object is now provided by <code><a href="../reference/confint.html">add_confint()</a></code>. Both functions always compute the requested intervals on every call. <code><a href="../reference/confint.html">add_confint()</a></code> replaces previously attached intervals in the returned copy. The <code>force</code>, <code>print</code>, and <code>digits</code> arguments have been removed; use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> to display intervals attached to a fit.</li>
 <li>
 <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> now returns a named numeric vector when an <code>amerasfit</code> object contains one fitted method. Objects containing multiple methods continue to return a data frame with one column per method.</li>
@@ -58,7 +59,16 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>Deterministic C++ helpers no longer initialize the random-number state on fresh parallel workers, avoiding spurious RNG warnings during parallel FMA. Likelihood calculations and FMA sampling are unchanged.</li>
+<ul><li>
+<code><a href="../reference/ameras.html">ameras()</a></code> now stops if a generated factor, interaction, transformation, or spline column shares a name with an input column or another generated column. The conflicting input columns should be renamed before fitting.</li>
+<li>Models such as <code>Y ~ dose(D) - X</code> no longer include the subtracted variable. Attempting to remove the overall intercept with <code>-1</code> or <code>+0</code> now generates an error.</li>
+<li>For computation of profile likelihood intervals, likelihood ratio tests, gradient diagnostics, residuals, and plots for fits with <code>keep.data = FALSE</code>, reordered columns in the supplied data no longer cause incorrect results.</li>
+<li>Gaussian residuals and diagnostic plots now use the correct fitted values. In earlier versions, specifying <code>model="EXP"</code> or <code>model="LINEXP"</code> for a Gaussian fit could produce incorrect residuals.</li>
+<li>Optimizations with <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code> for profile likelihood intervals and dose likelihood ratio tests now use the entries of <code>parscale</code> and <code>ndeps</code> corresponding to the free parameters. Previously, supplying these controls could cause missing bounds or optimization errors.</li>
+<li>Default profile intervals now select only dose terms, excluding ordinary covariates such as <code>dose_rate</code>.</li>
+<li>
+<code><a href="../reference/dose_lrt.html">dose_lrt()</a></code> now tests only the dose terms in the fitted model. Previously, it could include an unrelated covariate named <code>dose_squared</code> or miss dose terms when multinomial outcome labels contained parentheses.</li>
+<li>Deterministic C++ helpers no longer initialize the random-number state on fresh parallel workers, avoiding spurious RNG warnings during parallel FMA. Likelihood calculations and FMA sampling are unchanged.</li>
 <li>HPD intervals for FMA and BMA now honor <code>level</code>; previously they always used 95% even when the returned column labels showed a different requested level.</li>
 <li>Schoenfeld residuals and diagnostic plots now use the fitted factor and subgroup modifier names and designs, avoiding covariance-indexing errors.</li>
 <li>Transformed Wald and profile likelihood intervals now order decreasing transformations correctly, including profile diagnostics and one-sided failures.</li>

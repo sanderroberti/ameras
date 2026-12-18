@@ -164,9 +164,11 @@ bracketing failure can reflect a limited search range, parameter
 scaling, numerical problems in the profile evaluations, or the absence
 of a finite bound.
 
-Nuisance optimizations use the effective fitting controls. Missing or
-`NULL` controls on older objects default to `list(reltol = 1e-10)`. When
-only one nuisance parameter remains,
+Nuisance optimizations use the effective fitting controls. For
+[`optim()`](https://rdrr.io/r/stats/optim.html), only the entries of
+`parscale` and `ndeps` corresponding to the free parameters are used.
+Missing or `NULL` controls on older objects default to
+`list(reltol = 1e-10)`. When only one nuisance parameter remains,
 [`optimize()`](https://rdrr.io/r/stats/optimize.html) uses its own
 tolerance; `reltol` does not control that optimization.
 
@@ -213,12 +215,12 @@ summary(fit_with_ci)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0 seconds
+#> Total CPU runtime: 0.1 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.049 0.0 0.049
+#>      RC 0.086 0.0 0.086
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -247,7 +249,7 @@ summary(fit_with_profile_ci)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit    CI Total
-#>      RC 0.049 0.126 0.175
+#>      RC 0.086 0.076 0.162
 #> 
 #> Summary of coefficients by method:
 #> 

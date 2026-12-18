@@ -219,7 +219,7 @@ summary(fit.ameras.sigmoid)
 #> CPU runtime in seconds by method:
 #> 
 #>  Method   Fit  CI Total
-#>      RC 0.441 0.0 0.441
+#>      RC 0.353 0.0 0.353
 #> 
 #> Summary of coefficients by method:
 #> 
@@ -247,12 +247,12 @@ summary(fit.ameras.transform1)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 0.4 seconds
+#> Total CPU runtime: 0.3 seconds
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method  Fit  CI Total
-#>      RC 0.38 0.0  0.38
+#>  Method   Fit  CI Total
+#>      RC 0.295 0.0 0.295
 #> 
 #> Summary of coefficients by method:
 #> 

@@ -99,8 +99,8 @@ D_i^2),</span> the linear(-quadratic) excess relative risk (ERR) model
 \mathbf{\beta}_{m2}D_i^2,</span> and the linear-exponential model <span class="math display"> RR_i= 1+(\beta_1 + \mathbf{M}_i^T
 \mathbf{\beta}_{m1}) D_i \exp\{(\beta_2+  \mathbf{M}_i^T
 \mathbf{\beta}_{m2})D_i\}. </span> This vignette illustrates fitting the
-three models using regression calibration for logistic regression, but
-the same syntax applies to all other settings. See <a href="effectmodification.html">Effect modification</a> for details on
+three models using regression calibration for logistic regression, and
+the same syntax applies to the other non-Gaussian families. See <a href="effectmodification.html">Effect modification</a> for details on
 reference-plus-contrast and subgroup-specific modifier coding.</p>
 </div>
 <div class="section level2">
@@ -123,12 +123,12 @@ optional (not fit by setting <code>deg=1</code> and not supplying
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Rows: 3000</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Total CPU runtime: 0.4 seconds</span></span>
+<span><span class="co">#&gt; Total CPU runtime: 0.6 seconds</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; CPU runtime in seconds by method:</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Method   Fit  CI Total</span></span>
-<span><span class="co">#&gt;      RC 0.379 0.0 0.379</span></span>
+<span><span class="co">#&gt;  Method  Fit  CI Total</span></span>
+<span><span class="co">#&gt;      RC 0.58 0.0  0.58</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Summary of coefficients by method:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -165,8 +165,8 @@ is fit by setting <code>model="ERR"</code> as follows:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; CPU runtime in seconds by method:</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Method Fit  CI Total</span></span>
-<span><span class="co">#&gt;      RC 0.4 0.0   0.4</span></span>
+<span><span class="co">#&gt;  Method   Fit  CI Total</span></span>
+<span><span class="co">#&gt;      RC 0.388 0.0 0.388</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Summary of coefficients by method:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -198,12 +198,12 @@ as follows:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Rows: 3000</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Total CPU runtime: 0.6 seconds</span></span>
+<span><span class="co">#&gt; Total CPU runtime: 0.3 seconds</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; CPU runtime in seconds by method:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Method   Fit  CI Total</span></span>
-<span><span class="co">#&gt;      RC 0.633 0.0 0.633</span></span>
+<span><span class="co">#&gt;      RC 0.317 0.0 0.317</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Summary of coefficients by method:</span></span>
 <span><span class="co">#&gt; </span></span>

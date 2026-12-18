@@ -98,9 +98,11 @@ before the likelihood is evaluated. Transformations must be
 componentwise and strictly monotone, as required by
 [`ameras`](https://ameras.sanderroberti.com/reference/ameras.md).
 
-For speed, constrained null fits report only the optimizer convergence
-code. They do not run the additional numerical-gradient diagnostics
-stored for the original RC, ERC, and MCML fits.
+Each constrained fit uses the original optimizer controls, with
+`parscale` and `ndeps` restricted to the free parameters. For speed,
+constrained null fits report only the optimizer convergence code. They
+do not run the additional numerical-gradient diagnostics stored for the
+original RC, ERC, and MCML fits.
 
 ## Examples
 

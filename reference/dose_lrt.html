@@ -126,7 +126,9 @@
   transformation. The tested dose parameters are then fixed to zero before the
   likelihood is evaluated. Transformations must be componentwise and strictly
   monotone, as required by <code><a href="ameras.html">ameras</a></code>.</p>
-<p>For speed, constrained null fits report only the optimizer convergence code.
+<p>Each constrained fit uses the original optimizer controls, with
+  <code>parscale</code> and <code>ndeps</code> restricted to the free parameters.
+  For speed, constrained null fits report only the optimizer convergence code.
   They do not run the additional numerical-gradient diagnostics stored for the
   original RC, ERC, and MCML fits.</p>
     </div>
