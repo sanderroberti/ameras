@@ -91,10 +91,7 @@ compute_proflik_CI <- function(
 
   # Determine which parameters to compute CIs for
   if (identical(parm, "dose")) {
-    CIindices <- which(
-      startsWith(parnames, "dose") |
-        grepl(")_dose", parnames)
-    )
+    CIindices <- dose_parameter_indices(parnames, object$model)
   } else if (identical(parm, "all")) {
     CIindices <- seq_along(parnames)
   } else {
@@ -638,6 +635,7 @@ proflik <- function(
 
       fun(params = params, ...)
     }
+    control <- subset_optim_control(control, seq_along(inpar)[-index])
     innerfit <- optim(
       par = inpar[-index],
       fn = innerfun,

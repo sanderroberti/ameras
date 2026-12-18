@@ -47,7 +47,8 @@ Options: \code{"truncated_normal"}, \code{"truncated_horseshoe"}, \code{"truncat
 \item{included.realizations.BMA}{indices of exposure realizations used in BMA (defaults to all realizations).}
 \item{optim.method}{method used for optimization by \code{optim}. Options are \code{"Nelder-Mead"} and \code{"BFGS"}. When using Nelder-Mead, a second optimization with BFGS is normally run to refine the fit. If this automatic BFGS refinement fails because its finite-difference evaluations are non-finite, the Nelder-Mead solution is retained and checked using the usual Hessian and convergence diagnostics. A warning is emitted if the selected final optimizer result has a nonzero convergence code.}
 \item{control}{control list passed to \code{optim}. Omitted or \code{NULL}
-controls become \code{list(reltol=1e-10)}.}
+controls become \code{list(reltol=1e-10)}. Supply \code{parscale} and
+\code{ndeps} in the order of the full optimizer parameter vector.}
 \item{keep.data}{whether to attach data to the output object (default \code{TRUE}). When the data object is large, \code{keep.data} can be set to \code{FALSE} to preserve memory. The attached data is used to compute profile likelihood confidence intervals, but can also be supplied separately when \code{keep.data=FALSE}. See \code{\link[=confint.amerasfit]{confint}}.}
 \item{na.action}{function or function name controlling missing-value handling for model inputs after formula terms have been expanded. By default, \code{getOption("na.action")} is used, typically \code{na.omit}. Use \code{na.fail} to reject missing model inputs explicitly, or \code{na.pass} to skip row removal; missing model inputs left by \code{na.pass} will generally cause an error during input checks or model fitting. \code{na.exclude} is accepted for fitting, but residuals and diagnostic plots are returned for the fitted rows rather than padded back to the originally supplied row count.}
 \item{\dots}{other arguments, passed to functions such as \code{transform}.}
@@ -65,8 +66,12 @@ term rather than part of an interaction or transformation. Its unnamed
 
 The recognized named arguments inside \code{dose()} are \code{model},
 \code{deg}, and \code{modifier}; their names must be written exactly. Unknown
-or duplicated named arguments produce an error. For
-non-Gaussian families, \code{model} selects the exponential relative risk
+or duplicated named arguments produce an error.
+
+For Gaussian fits, omit \code{model}. Use \code{deg=1} (the default) for
+a linear dose effect or \code{deg=2} to include a quadratic term.
+
+For non-Gaussian families, \code{model} selects the exponential relative risk
 model (\code{"EXP"}), linear-exponential model (\code{"LINEXP"}), or linear
 excess relative risk model (\code{"ERR"}, the default). For exponential and
 linear ERR models, \code{deg=1} fits a linear exposure effect and \code{deg=2}
@@ -102,6 +107,10 @@ example, \code{X1*X2}, \code{I(age^2)}, \code{splines::ns(age, df=3)}, and
 value per input row; terms that drop rows internally, such as
 \code{stats::na.omit(X)}, are not supported. Removing the overall intercept
 with \code{-1} or \code{+0} is also not supported.
+
+Generated covariate names must be unique and must not match existing
+input columns. For example, if the factor \code{group} generates a contrast
+named \code{groupB}, rename any existing \code{groupB} column before fitting.
 }
 
 \section{Supported Outcome Models}{
@@ -229,7 +238,9 @@ pad residuals or diagnostic plots back to the originally supplied row count;
 those outputs are computed on the fitted rows.
 
 When \code{keep.data=FALSE}, later calls that use supplied data apply the same
-expanded covariate columns as the original fit. If covariates appear poorly
+expanded covariate columns as the original fit.
+
+If covariates appear poorly
 scaled or ill-conditioned, ameras emits a diagnostic warning; centering or
 scaling continuous covariates such as calendar year can improve numerical
 optimization.

@@ -189,7 +189,20 @@ prepare_modifier_inputs <- function(data, modifier_info) {
 
   encoded <- lapply(
     modifier_info$source_vars,
-    function(var) encode_modifier_variable(data[[var]], var)
+    function(var) {
+      x <- data[[var]]
+      fitted_levels <- modifier_info$levels[[var]]
+      # Use the fitted reference level even if the caller reordered levels.
+      if (is.factor(x) && setequal(levels(x), fitted_levels)) {
+        x <- factor(x, levels = fitted_levels)
+      }
+      result <- encode_modifier_variable(x, var)
+      if (!is.null(fitted_levels) && !identical(result$levels, fitted_levels)) {
+        stop("modifier variable ", var, " has different levels than in the fit.",
+             call. = FALSE)
+      }
+      result
+    }
   )
   names(encoded) <- modifier_info$source_vars
 
@@ -199,6 +212,12 @@ prepare_modifier_inputs <- function(data, modifier_info) {
     n_design_vars,
     existing = modifier_info$design_vars
   )
+  conflicts <- intersect(setdiff(design_vars, modifier_info$source_vars), names(data))
+  if (length(conflicts)) {
+    stop("Generated modifier column(s) conflict with input columns: ",
+         paste(conflicts, collapse = ", "), ". Please rename the conflicting columns.",
+         call. = FALSE)
+  }
   levels <- vector("list", length(modifier_info$source_vars))
   names(levels) <- modifier_info$source_vars
   parameter_names <- character(n_design_vars)

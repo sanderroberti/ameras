@@ -405,21 +405,8 @@ ameras <- function(
   parsed <- parse_ameras_formula(formula, data, family, env = call_env)
 
   X_design <- build_X_design(parsed$X_formula, data)
-  if (!is.null(X_design$matrix)) {
-    X_matrix <- X_design$matrix
-    X_colnames <- colnames(X_matrix)
-
-    # Add expanded columns to data, avoiding name conflicts
-    new_cols <- setdiff(X_colnames, colnames(data))
-
-    if (length(new_cols)) {
-      data[, new_cols] <- X_matrix[, new_cols, drop = FALSE]
-    }
-
-    X <- X_colnames
-  } else {
-    X <- NULL
-  }
+  data <- attach_X_columns(data, X_design)
+  X <- colnames(X_design$matrix)
 
   check_reserved_names(data)
 

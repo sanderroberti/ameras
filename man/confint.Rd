@@ -153,7 +153,9 @@ add_confint(object, \dots)
   scaling, numerical problems in the profile evaluations, or the absence of
   a finite bound.
 
-  Nuisance optimizations use the effective fitting controls. Missing or
+  Nuisance optimizations use the effective fitting controls. For
+  \code{optim()}, only the entries of \code{parscale} and \code{ndeps}
+  corresponding to the free parameters are used. Missing or
   \code{NULL} controls on older objects default to
   \code{list(reltol = 1e-10)}. When only
   one nuisance parameter remains, \code{optimize()} uses its own tolerance;

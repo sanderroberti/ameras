@@ -61,6 +61,8 @@ dose_lrt(object, ...)
   likelihood is evaluated. Transformations must be componentwise and strictly
   monotone, as required by \code{\link{ameras}}.
 
+  Each constrained fit uses the original optimizer controls, with
+  \code{parscale} and \code{ndeps} restricted to the free parameters.
   For speed, constrained null fits report only the optimizer convergence code.
   They do not run the additional numerical-gradient diagnostics stored for the
   original RC, ERC, and MCML fits.

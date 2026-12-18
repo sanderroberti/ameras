@@ -24,16 +24,41 @@ test_that("valid dose selections and arguments remain supported", {
   dose_names <- c("D1", "D2")
 
   parsed <- parse_test_formula(
-    Y ~ dose(tidyselect::all_of(dose_names), model = EXP, deg = 2) + X
+    Y ~ dose(tidyselect::all_of(dose_names), model = EXP, deg = 2) + X,
+    family = "binomial"
   )
   expect_identical(parsed$dosevars, dose_names)
   expect_identical(parsed$doseRRmod, "EXP")
   expect_identical(parsed$deg, 2L)
+  expect_no_warning(
+    parse_test_formula(Y ~ dose(D1, model = ERR), family = "binomial")
+  )
+  expect_identical(
+    parse_test_formula(Y ~ dose(D1, model = "LINEXP"), family = "poisson")$doseRRmod,
+    "LINEXP"
+  )
 
   parsed_multiple <- parse_test_formula(Y ~ dose(D1, D2))
   expect_identical(parsed_multiple$dosevars, dose_names)
 })
 
+
+test_that("removing special terms preserves formula operators and grouping", {
+  expect_null(parse_test_formula(Y ~ dose(D1) - X)$X_formula)
+  for (f in list(Y ~ dose(D1) - 1, Y ~ dose(D1) + 0, Y ~ 0 + dose(D1) + X)) {
+    expect_error(parse_test_formula(f), "Removing the intercept")
+  }
+  for (f in list(Y ~ (dose(D1) + X), Y ~ (X + dose(D1)) + off - off,
+                 Y ~ dose(D1, modifier = ~ 0 + status) + X)) {
+    x <- parse_test_formula(f)$X_formula
+    expect_identical(attr(terms(x), "term.labels"), "X")
+  }
+  x <- parse_test_formula(Y ~ dose(D1) + I(X - 1))$X_formula
+  expect_equal(model.matrix(x, formula_data)[, 2], formula_data$X - 1,
+               ignore_attr = TRUE)
+  x <- parse_test_formula(Y ~ dose(D1) + X * status - X:status)$X_formula
+  expect_identical(attr(terms(x), "term.labels"), c("X", "status"))
+})
 
 test_that("dose argument names and values are validated", {
   for (unknown in c("degg", "anything")) {
@@ -62,8 +87,12 @@ test_that("dose argument names and values are validated", {
     "selection must select at least one data column"
   )
   expect_error(
-    parse_test_formula(Y ~ dose(D1, model = "typo")),
+    parse_test_formula(Y ~ dose(D1, model = "typo"), family = "binomial"),
     "model argument in dose\\(\\) must be one of"
+  )
+  expect_error(
+    parse_test_formula(Y ~ dose(D1, model = "typo")),
+    "model.*gaussian.*Omit model"
   )
   expect_error(
     parse_test_formula(Y ~ dose(D1, deg = 3)),

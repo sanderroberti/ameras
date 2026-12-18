@@ -1,8 +1,23 @@
 dose_lrt <- function(object, ...) UseMethod("dose_lrt")
 
 
-dose_parameter_indices <- function(parnames) {
-  base_names <- sub("^\\([^)]*\\)_", "", parnames)
+dose_parameter_indices <- function(parnames, model = NULL) {
+  # A covariate can have a dose-like name, even "dose_squared" in a linear
+  # model. Use the same parameter layout as the likelihood where available.
+  if (!is.null(model$family) && !is.null(model$deg)) {
+    intercept <- as.integer(!model$family %in% c("clogit", "prophaz"))
+    before <- intercept + length(model$X)
+    n_dose <- dose_param_count(model$M, model$deg, model$modifier_info)
+    if (model$family == "multinomial") {
+      # Each modeled response level repeats the same parameter block.
+      block_size <- before + n_dose
+      return(which((seq_along(parnames) - 1L) %% block_size >= before))
+    }
+    return(before + seq_len(n_dose))
+  }
+
+  # Fall back to the reported labels for objects without model metadata.
+  base_names <- sub("^\\(.*\\)_dose", "dose", parnames)
   dose_terms <- c("dose", "dose_squared", "dose_linear", "dose_exponential")
 
   which(
@@ -199,7 +214,7 @@ compute_dose_lrt_for_method <- function(
   }
 
   parnames <- names(method_fit$coefficients)
-  dose_idx <- dose_parameter_indices(parnames)
+  dose_idx <- dose_parameter_indices(parnames, object$model)
   if (!length(dose_idx)) {
     stop("No dose-related parameters found for method: ", method_name)
   }
@@ -223,7 +238,7 @@ compute_dose_lrt_for_method <- function(
     fit_constrained_lrt_objective(
       objective,
       optim.method = optim_method,
-      control = control
+      control = subset_optim_control(control, objective$free.idx)
     )
   }
 
@@ -293,14 +308,14 @@ dose_lrt.amerasfit <- function(
     )
   }
 
-  resolved_data <- resolve_data(object, data)
+  resolved <- resolve_fit_data(object, data)
   out <- do.call(
     rbind,
     lapply(available, function(method_name) {
       compute_dose_lrt_for_method(
-        object = object,
+        object = resolved$object,
         method_name = method_name,
-        data = resolved_data,
+        data = resolved$data,
         type = type
       )
     })

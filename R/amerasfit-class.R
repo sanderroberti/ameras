@@ -81,7 +81,7 @@ convergence.amerasfit <- function(
     stop("None of the requested methods were run")
   }
 
-  resolved_data <- NULL
+  resolved <- NULL
   rows <- lapply(available, function(method_name) {
     method_fit <- object[[method_name]]
     fit_diag <- if (isTRUE(recompute)) {
@@ -95,14 +95,14 @@ convergence.amerasfit <- function(
         object$transform, object$transform.jacobian,
         method_fit$optim$par, object$other.args
       )
-      if (is.null(resolved_data)) {
-        resolved_data <<- resolve_data(object, data)
+      if (is.null(resolved)) {
+        resolved <<- resolve_fit_data(object, data)
       }
       fit_diag <- compute_fit_gradient_diagnostics(
-        object = object,
+        object = resolved$object,
         method_name = method_name,
         method_fit = method_fit,
-        data = resolved_data
+        data = resolved$data
       )
     }
 
@@ -600,12 +600,12 @@ compute_and_attach_confint <- function(
           other.args = object$other.args
         )
       } else if (type.i == "proflik") {
-        resolved_data <- resolve_data(object, data)
+        resolved <- resolve_fit_data(object, data)
         object[[method]]$CI <- compute_proflik_CI(
           method_fit = fitobj[[it]],
-          object = object,
+          object = resolved$object,
           method_name = method,
-          data = resolved_data,
+          data = resolved$data,
           parm = parm,
           level = level,
           maxit.profCI = maxit.profCI,
@@ -613,7 +613,7 @@ compute_and_attach_confint <- function(
           optim.method = object$model$optim.method,
           control = object$model$control
         )
-        rm(resolved_data)
+        rm(resolved)
       }
     }
 
@@ -907,7 +907,9 @@ residuals.amerasfit <- function(
     stop("Method '", method, "' not present in fitted object")
   }
 
-  resolved_data <- resolve_data(object, data = data)
+  resolved <- resolve_fit_data(object, data)
+  object <- resolved$object
+  resolved_data <- resolved$data
 
   if (is.null(dose.col)) {
     dose.col <- select_dose_col(object, method, resolved_data)
@@ -996,7 +998,8 @@ plot.amerasfit <- function(
     ask <- prod(par("mfcol")) < n_panels && dev.interactive()
   }
 
-  resolved_data <- resolve_data(x, data = data)
+  resolved <- resolve_fit_data(x, data)
+  resolved_data <- resolved$data
 
   id.n <- min(id.n, nrow(resolved_data))
 
@@ -1008,7 +1011,7 @@ plot.amerasfit <- function(
   # Precompute for all methods before plotting
   precomputed <- lapply(available, function(method) {
     if (is.null(dose.col)) {
-      dose.col <- select_dose_col(x, method, resolved_data)
+      dose.col <- select_dose_col(resolved$object, method, resolved_data)
       dose.col.plot <- if (dose.col == "rcdose_ameras") {
         "mean of realizations"
       } else {
@@ -1019,13 +1022,13 @@ plot.amerasfit <- function(
     }
 
     fitted_vals <- compute_fitted(
-      x,
+      resolved$object,
       method = method,
       data = resolved_data,
       dose.col = dose.col
     )
     resids <- compute_residuals(
-      object = x,
+      object = resolved$object,
       method = method,
       type = type,
       resolved_data = resolved_data,

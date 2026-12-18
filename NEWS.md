@@ -2,6 +2,8 @@
 
 ## Breaking changes
 
+* For Gaussian fits, specifying `model="EXP"` or `model="LINEXP"` now
+  raises an error, while `model="ERR"` generates a warning. The `model` argument should be omitted for Gaussian fits.
 * `confint()` now returns confidence interval bounds as a two-column matrix
   for one fitted method, or a named list of matrices for multiple methods.
   The former behavior of attaching intervals and their diagnostics to an
@@ -43,6 +45,20 @@
 
 ## Bug fixes
 
+* `ameras()` now stops if a generated factor, interaction, transformation,
+  or spline column shares a name with an input column or another generated column. The conflicting input columns should be renamed before fitting.
+* Models such as `Y ~ dose(D) - X` no longer include the subtracted variable. Attempting to remove the overall intercept with `-1` or `+0` now generates an error.
+* For computation of profile likelihood intervals, likelihood ratio tests, gradient diagnostics, residuals, and plots for fits with `keep.data = FALSE`, reordered columns in the supplied data no longer cause incorrect results.
+* Gaussian residuals and diagnostic plots now use the correct fitted values.
+  In earlier versions, specifying `model="EXP"` or `model="LINEXP"` for a
+  Gaussian fit could produce incorrect residuals.
+* Optimizations with `optim()` for profile likelihood intervals and dose likelihood ratio tests now use the entries of
+  `parscale` and `ndeps` corresponding to the free parameters. Previously, supplying these controls could cause missing bounds or optimization errors.
+* Default profile intervals now select only dose terms, excluding ordinary
+  covariates such as `dose_rate`.
+* `dose_lrt()` now tests only the dose terms in the fitted model.
+  Previously, it could include an unrelated covariate named `dose_squared`
+  or miss dose terms when multinomial outcome labels contained parentheses.
 * Deterministic C++ helpers no longer initialize the random-number state on
   fresh parallel workers, avoiding spurious RNG warnings during parallel FMA.
   Likelihood calculations and FMA sampling are unchanged.

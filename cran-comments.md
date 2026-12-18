@@ -1,13 +1,11 @@
 ## R CMD check results
 
-Final checks of the submission tarball are pending.
-
 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
 
 ## Reverse dependencies
 
 The [CRAN package page](https://CRAN.R-project.org/package=ameras) lists no
-reverse dependencies as of 2026-12-08.
+reverse dependencies as of 2026-12-18.
 
 
 ## Submission notes
@@ -16,6 +14,9 @@ This major update to CRAN version 0.5.2 makes previously deprecated
 interfaces defunct, retaining explicit migration errors. In addition, it
 introduces the following new, intentional breaking changes:
 
+* For Gaussian fits, specifying `model="EXP"` or `model="LINEXP"` now
+  raises an error, while explicitly specifying `model="ERR"` generates a
+  warning. `model` should now be omitted from `dose()` for Gaussian fits.
 * `confint()` returns interval bounds instead of an amended fit. Existing
   `fit <- confint(fit, ...)` workflows should use `fit <- add_confint(fit, ...)`.
   The `force`, `print`, and `digits` arguments have been removed.

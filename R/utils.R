@@ -462,8 +462,15 @@ make_loglik_fn <- function(object, method_name, method_fit, data) {
 
 
 resolve_data <- function(object, data = NULL) {
+  resolve_fit_data(object, data)$data
+}
+
+
+# Numeric indices apply only to the data frame used to construct them. Return
+# a local copy with updated indices alongside the reconstructed data.
+resolve_fit_data <- function(object, data = NULL) {
   if (!is.null(object$model$data)) {
-    return(object$model$data)
+    return(list(object = object, data = object$model$data))
   }
 
   if (is.null(data)) {
@@ -517,11 +524,22 @@ resolve_data <- function(object, data = NULL) {
       data,
       X_design_info = m$X_design_info
     )
-    X_matrix <- X_design$matrix
-    X_colnames <- colnames(X_matrix)
-    new_cols <- setdiff(X_colnames, colnames(data))
-    if (length(new_cols)) {
-      data[, new_cols] <- X_matrix[, new_cols, drop = FALSE]
+    data <- attach_X_columns(data, X_design)
+    if (!length(model_X_vars(m))) {
+      # Some older fits have only a formula and numeric positions.
+      m$X_names <- colnames(X_design$matrix)
+    } else if (!setequal(model_X_vars(m), colnames(X_design$matrix))) {
+      stop("Supplied data produces different covariates than the fitted model.",
+           call. = FALSE)
+    }
+  }
+
+  x_names <- model_X_vars(m)
+  if (length(x_names)) {
+    m$X <- getVarNumbers(x_names, data)
+    if (anyNA(m$X)) {
+      stop("Could not reconstruct fitted covariates: ",
+           paste(x_names[is.na(m$X)], collapse = ", "), call. = FALSE)
     }
   }
 
@@ -538,6 +556,10 @@ resolve_data <- function(object, data = NULL) {
   # fitted objects that were saved without their original data.
   modifier_inputs <- prepare_modifier_inputs(data, m$modifier_info)
   data <- modifier_inputs$data
+  m_names <- modifier_inputs$design_vars %||% m$M_names
+  if (length(m_names)) {
+    m$M <- getVarNumbers(m_names, data)
+  }
 
   if (m$family == "clogit") {
     data <- filter_clogit_sets(data, m$status, m$setnr)
@@ -562,7 +584,8 @@ resolve_data <- function(object, data = NULL) {
 
   data$rcdose_ameras <- rowMeans(data[, m$dosevars, drop = FALSE])
 
-  data
+  object$model <- m
+  list(object = object, data = data)
 }
 
 
@@ -740,7 +763,8 @@ compute_fitted <- function(
       D = dose.col,
       M = m$M,
       data = data,
-      doseRRmod = m$doseRRmod,
+      # loglik.gaussian always uses the additive dose polynomial.
+      doseRRmod = if (m$family == "gaussian") "ERR" else m$doseRRmod,
       deg = m$deg,
       modifier_info = m$modifier_info
     )

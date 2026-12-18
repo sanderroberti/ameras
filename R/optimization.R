@@ -1,3 +1,14 @@
+# Constrained optimizations only pass the free parameters to optim().
+subset_optim_control <- function(control, free) {
+  for (nm in c("parscale", "ndeps")) {
+    if (!is.null(control[[nm]])) {
+      control[[nm]] <- control[[nm]][free]
+    }
+  }
+  control
+}
+
+
 # Refine a Nelder-Mead solution with BFGS when its numerical finite differences
 # are usable. A failed refinement should not discard an otherwise valid
 # Nelder-Mead fit.

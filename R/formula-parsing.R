@@ -19,12 +19,17 @@ parse_ameras_formula <- function(formula, data, family, env = parent.frame()) {
     terms_formula[[2]] <- quote(.response)
   }
   tt <- terms(terms_formula, specials = specials)
+  if (attr(tt, "intercept") == 0L) {
+    stop(
+      "Removing the intercept via -1 or +0 is not currently supported.",
+      call. = FALSE
+    )
+  }
 
   X_formula <- collect_X(formula, env = env)
+  dose <- parse_dose_term(tt, data, family = family, env = env)
 
   if (family == "prophaz") {
-    dose <- parse_dose_term(tt, data, env = env)
-
     return(list(
       Y = NULL,
       status = surv$status,
@@ -40,7 +45,6 @@ parse_ameras_formula <- function(formula, data, family, env = parent.frame()) {
       setnr = NULL
     ))
   } else if (family == "clogit") {
-    dose <- parse_dose_term(tt, data, env = env)
     strata <- parse_strata_term(tt)
 
     return(list(
@@ -58,7 +62,6 @@ parse_ameras_formula <- function(formula, data, family, env = parent.frame()) {
       setnr = strata$setnr
     ))
   } else if (family == "poisson") {
-    dose <- parse_dose_term(tt, data, env = env)
     off <- parse_offset_term(tt)
 
     return(list(
@@ -76,8 +79,6 @@ parse_ameras_formula <- function(formula, data, family, env = parent.frame()) {
       setnr = NULL
     ))
   } else {
-    dose <- parse_dose_term(tt, data, env = env)
-
     return(list(
       Y = as.character(formula[[2]]),
       status = NULL,
@@ -115,7 +116,6 @@ validate_formula <- function(formula) {
 
 # Non-survival families currently support only a single response data column.
 validate_response_term <- function(formula) {
-
   response <- formula[[2]]
   if (!is.symbol(response)) {
     stop(
@@ -245,7 +245,7 @@ validate_special_terms <- function(formula, family) {
 }
 
 
-parse_dose_term <- function(tt, data, env = parent.frame()) {
+parse_dose_term <- function(tt, data, family, env = parent.frame()) {
   special_idx <- attr(tt, "specials")$dose
   if (length(special_idx) != 1L) {
     stop(
@@ -314,15 +314,31 @@ parse_dose_term <- function(tt, data, env = parent.frame()) {
   dosevars <- resolve_dose_selection(sel_args, data, env = env)
   doseRRmod <- if (!is.null(named_args$model)) {
     model <- named_args$model
-    if (!(is.symbol(model) || (is.character(model) && length(model) == 1L))) {
-      stop(
-        "The model argument in dose() must be one of 'ERR', 'EXP', or ",
-        "'LINEXP'.",
+    if (is.symbol(model)) {
+      model <- as.character(model)
+    }
+    if (family == "gaussian") {
+      # ERR is also the internal default when model is omitted. Only warn
+      # about an explicit request, before applying that default.
+      if (!identical(model, "ERR")) {
+        stop(
+          "model = ",
+          deparse1(model),
+          " in dose() is not supported for ",
+          "family = 'gaussian'. Omit model and use deg = 1 for a linear ",
+          "or deg = 2 for a quadratic dose effect.",
+          call. = FALSE
+        )
+      }
+      warning(
+        "model = 'ERR' in dose() is ignored for family = 'gaussian'.",
         call. = FALSE
       )
-    }
-    model <- as.character(model)
-    if (!model %in% c("ERR", "EXP", "LINEXP")) {
+    } else if (
+      !is.character(model) ||
+        length(model) != 1L ||
+        !model %in% c("ERR", "EXP", "LINEXP")
+    ) {
       stop(
         "The model argument in dose() must be one of 'ERR', 'EXP', or ",
         "'LINEXP'.",
@@ -382,30 +398,37 @@ resolve_dose_selection <- function(sel_args, data, env = parent.frame()) {
 
 
 collect_X <- function(formula, env = parent.frame()) {
-  specials <- c("dose", "strata", "offset", "Surv")
+  specials <- c("dose", "strata", "offset")
   rhs <- formula[[3]]
   formula_env <- environment(formula) %||% env
 
   remove_specials <- function(expr) {
-    if (is.symbol(expr)) {
+    if (!is.call(expr)) {
       return(expr)
     }
-    if (is.call(expr)) {
-      fn <- call_name(expr)
-      if (fn %in% specials) {
-        return(NULL)
+    fn <- call_name(expr)
+    if (fn %in% specials) {
+      return(NULL)
+    }
+    # Validation confines specials to the additive structure. Leave ordinary
+    # transformations and interactions intact, including arithmetic in I().
+    if (fn == "(" || (fn == "+" && length(expr) == 2L)) {
+      return(remove_specials(expr[[2]]))
+    }
+    if (fn == "+") {
+      lhs <- remove_specials(expr[[2]])
+      rhs <- remove_specials(expr[[3]])
+      if (is.null(lhs)) {
+        return(rhs)
       }
-      if (fn %in% c("+", "-", "*", ":", "^")) {
-        args <- lapply(as.list(expr)[-1], remove_specials)
-        args <- Filter(Negate(is.null), args)
-        if (!length(args)) {
-          return(NULL)
-        }
-        if (length(args) == 1) {
-          return(args[[1]])
-        }
-        return(as.call(c(list(expr[[1]]), args)))
+      if (is.null(rhs)) {
+        return(lhs)
       }
+      return(call("+", lhs, rhs))
+    }
+    if (fn == "-" && length(expr) == 3L) {
+      # Removing dose() from dose(D) - X must never turn -X into +X.
+      return(call("-", remove_specials(expr[[2]]) %||% 1, expr[[3]]))
     }
     expr
   }
@@ -414,16 +437,12 @@ collect_X <- function(formula, env = parent.frame()) {
   if (is.null(cleaned_rhs)) {
     return(NULL)
   }
-  if (has_no_intercept(cleaned_rhs)) {
-    stop(
-      "Removing the intercept via -1 or +0 is not currently supported. "
-    )
-  }
 
   # Return the cleaned RHS as a formula for later use by model.matrix.
   # Constructing the formula from a call preserves namespace-qualified terms
   # such as splines::ns() without round-tripping through text.
-  as.formula(as.call(list(as.name("~"), cleaned_rhs)), env = formula_env)
+  x <- as.formula(call("~", cleaned_rhs), env = formula_env)
+  if (length(attr(terms(x), "term.labels"))) x else NULL
 }
 
 
@@ -436,30 +455,6 @@ call_name <- function(expr) {
   # The first element is the operator name ("::"), which is all we need when
   # deciding whether the call is a formula operator or a special.
   as.character(expr[[1]])[[1]]
-}
-
-
-has_no_intercept <- function(expr) {
-  if (is.call(expr)) {
-    fn <- call_name(expr)
-    if (fn == "-") {
-      # Check for -1
-      args <- as.list(expr)[-1]
-      if (any(sapply(args, function(a) is.numeric(a) && a == 1))) {
-        return(TRUE)
-      }
-    }
-    if (fn == "+") {
-      # Check for +0
-      args <- as.list(expr)[-1]
-      if (any(sapply(args, function(a) is.numeric(a) && a == 0))) {
-        return(TRUE)
-      }
-    }
-    # Recurse into sub-expressions
-    return(any(sapply(as.list(expr)[-1], has_no_intercept)))
-  }
-  FALSE
 }
 
 
@@ -496,10 +491,47 @@ build_X_design <- function(X_formula, data, X_design_info = NULL) {
 
   check_X_matrix_rows(X_matrix, data)
 
+  # Only an untransformed numeric main effect can reuse its input column.
+  # Compare each column with its own term, even if labels are duplicated.
+  tt <- X_design_info$terms
+  vars <- as.list(attr(tt, "variables"))[-1L]
+  plain <- vapply(Filter(is.symbol, vars), as.character, character(1))
+  labels <- attr(tt, "term.labels")[attr(X_matrix, "assign")[-1L]]
+  cols <- colnames(X_matrix)[-1L]
+  numeric_vars <- names(mf)[vapply(mf, is.numeric, logical(1))]
+  direct <- cols %in% plain & cols == labels & cols %in% numeric_vars
   list(
     matrix = X_matrix[, -1, drop = FALSE],
+    direct = direct,
     X_design_info = X_design_info
   )
+}
+
+
+attach_X_columns <- function(data, design) {
+  cols <- colnames(design$matrix)
+  if (!length(cols)) {
+    return(data)
+  }
+
+  conflicts <- unique(c(
+    cols[duplicated(cols)],
+    intersect(cols[!design$direct], names(data))
+  ))
+  if (length(conflicts)) {
+    stop(
+      "Generated model column(s) conflict with other columns: ",
+      paste(conflicts, collapse = ", "),
+      ". Please rename the conflicting input column(s).",
+      call. = FALSE
+    )
+  }
+
+  new_cols <- setdiff(cols, names(data))
+  if (length(new_cols)) {
+    data[, new_cols] <- design$matrix[, new_cols, drop = FALSE]
+  }
+  data
 }
 
 
@@ -563,10 +595,15 @@ check_X_matrix_rows <- function(X_matrix, data) {
 make_X_design_environment <- function(terms_obj) {
   source_env <- environment(terms_obj)
   env <- new.env(parent = baseenv())
-  fun_names <- unique(collect_formula_function_names(attr(terms_obj, "predvars")))
+  fun_names <- unique(collect_formula_function_names(attr(
+    terms_obj,
+    "predvars"
+  )))
 
   for (fun_name in fun_names) {
-    if (exists(fun_name, envir = source_env, mode = "function", inherits = TRUE)) {
+    if (
+      exists(fun_name, envir = source_env, mode = "function", inherits = TRUE)
+    ) {
       assign(
         fun_name,
         get(fun_name, envir = source_env, mode = "function", inherits = TRUE),
@@ -594,8 +631,24 @@ collect_formula_function_names <- function(expr) {
   if (is.symbol(fn)) {
     fn_name <- as.character(fn)
     formula_operators <- c(
-      "(", "{", "[", "[[", "$", "@", "::", ":::",
-      "+", "-", "*", "/", "^", ":", "~", "=", "<-", "list"
+      "(",
+      "{",
+      "[",
+      "[[",
+      "$",
+      "@",
+      "::",
+      ":::",
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      ":",
+      "~",
+      "=",
+      "<-",
+      "list"
     )
     if (!fn_name %in% formula_operators) {
       out <- fn_name
