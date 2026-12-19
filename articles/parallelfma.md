@@ -190,8 +190,8 @@ data.frame(
   elapsed_seconds = round(c(sequential_elapsed, parallel_elapsed), 2)
 )
 #>           plan elapsed_seconds
-#> 1   sequential            1.17
-#> 2 multisession            1.53
+#> 1   sequential            1.12
+#> 2 multisession            1.45
 ```
 
 The estimates should agree up to ordinary numerical precision. Parallel

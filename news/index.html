@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ameras</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,9 +39,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="ameras-development-version">ameras (development version)<a class="anchor" aria-label="anchor" href="#ameras-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.0" id="ameras-100">ameras 1.0.0<a class="anchor" aria-label="anchor" href="#ameras-100"></a></h2><p class="text-muted">CRAN release: 2026-12-19</p>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-1-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-0-0"></a></h3>
 <ul><li>For Gaussian fits, specifying <code>model="EXP"</code> or <code>model="LINEXP"</code> now raises an error, while <code>model="ERR"</code> generates a warning. The <code>model</code> argument should be omitted for Gaussian fits.</li>
 <li>
 <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> now returns confidence interval bounds as a two-column matrix for one fitted method, or a named list of matrices for multiple methods. The former behavior of attaching intervals and their diagnostics to an <code>amerasfit</code> object is now provided by <code><a href="../reference/confint.html">add_confint()</a></code>. Both functions always compute the requested intervals on every call. <code><a href="../reference/confint.html">add_confint()</a></code> replaces previously attached intervals in the returned copy. The <code>force</code>, <code>print</code>, and <code>digits</code> arguments have been removed; use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> to display intervals attached to a fit.</li>
@@ -58,7 +58,7 @@
 <li>User-supplied parameter transformations must now be componentwise and strictly monotone: each reported parameter may depend only on its matching optimizer parameter. Initial checks inspect the starting values and coordinate perturbations. Increasing and decreasing transformations are supported; directions are determined locally when obtaining transformed Wald or profile likelihood intervals.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-1-0-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/ameras.html">ameras()</a></code> now stops if a generated factor, interaction, transformation, or spline column shares a name with an input column or another generated column. The conflicting input columns should be renamed before fitting.</li>
 <li>Models such as <code>Y ~ dose(D) - X</code> no longer include the subtracted variable. Attempting to remove the overall intercept with <code>-1</code> or <code>+0</code> now generates an error.</li>
@@ -79,11 +79,11 @@
 <li>A failure of the automatic BFGS refinement due to non-finite finite-difference evaluations no longer aborts a valid Nelder-Mead fit. The Nelder-Mead solution is retained and assessed using the usual Hessian and convergence diagnostics.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-1-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-0-0"></a></h3>
 <ul><li>Added an <code><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs()</a></code> method for <code>amerasfit</code> objects that returns the number of observations used for fitting after missing-value and family-specific exclusions.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="improvements-development-version">Improvements<a class="anchor" aria-label="anchor" href="#improvements-development-version"></a></h3>
+<h3 id="improvements-1-0-0">Improvements<a class="anchor" aria-label="anchor" href="#improvements-1-0-0"></a></h3>
 <ul><li>
 <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> and <code><a href="../reference/confint.html">add_confint()</a></code> now validate interval types for all fitted method groups before computation, with errors naming the affected methods, their allowed types, and an example for mixed-method fits.</li>
 <li>Printed runtime totals now use minutes and hours for longer fits. Stored timings and per-method runtime tables remain in seconds.</li>
@@ -95,7 +95,7 @@
 <li>The bundled example dataset now loads lazily.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-1-0-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-0-0"></a></h3>
 <ul><li>Expanded <code><a href="../reference/ameras.html">?ameras</a></code> with dedicated formula-syntax and outcome-model sections, documented restrictions on special formula terms, and added a more complete example with links to the relevant vignettes.</li>
 <li>Updated the README and vignettes for the revised confidence-interval and coefficient-summary interfaces, including the benefits of attaching expensive profile likelihood intervals with <code><a href="../reference/confint.html">add_confint()</a></code> for reuse in summaries. Documented profile likelihood bracketing and numerical controls, and expanded documentation of the simulated example data.</li>
 <li>Reviewed help examples and marked computationally expensive examples with <code>\donttest{% slow}</code> annotations.</li>

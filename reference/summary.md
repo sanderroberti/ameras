@@ -233,14 +233,14 @@ summary(fit2)
 #> 
 #> Rows: 3000
 #> 
-#> Total CPU runtime: 1 min 33.3 s
+#> Total CPU runtime: 1 min 30.9 s
 #> 
 #> CPU runtime in seconds by method:
 #> 
-#>  Method    Fit    CI  Total
-#>      RC  0.029 0.001  0.030
-#>     ERC 93.050 0.000 93.050
-#>    MCML  0.207 0.000  0.207
+#>  Method    Fit  CI  Total
+#>      RC  0.027 0.0  0.027
+#>     ERC 90.648 0.0 90.648
+#>    MCML  0.197 0.0  0.197
 #> 
 #> Summary of coefficients by method:
 #> 
